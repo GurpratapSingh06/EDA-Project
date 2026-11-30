@@ -1,0 +1,7 @@
+{
+  "source": "PostgreSQL mart.PublicSafetyAnalyticsMart",
+  "incident_transactions": 497919,
+  "spatiotemporal_baskets": 64643,
+  "total_rules_mined": 5410,
+  "multilevel_rules": 55
+}

@@ -1,0 +1,11 @@
+Model,Family,MAE,MSE,RMSE,R2,TrainTimeSec
+"Polynomial Regression (Degree=2, Ridge)",Linear/Poly,2.463,11.687,3.419,0.7834,0.1
+Ridge Regression (alpha=10.0),Regularized Linear,2.466,11.733,3.425,0.7826,0.257
+Multiple Linear Regression,Linear,2.475,11.877,3.446,0.7799,0.578
+Gradient Boosting Regressor,Ensemble,2.518,12.134,3.483,0.7752,19.556
+Random Forest Regressor (depth=12),Ensemble,2.529,12.281,3.504,0.7724,4.348
+"ElasticNet (alpha=0.01, l1=0.5)",Regularized Linear,2.55,12.421,3.524,0.7698,0.964
+Lasso Regression (alpha=0.01),Regularized Linear,2.552,12.456,3.529,0.7692,0.902
+Simple Linear Regression (PrevWeekAvg),Linear,2.569,12.623,3.553,0.7661,0.037
+Decision Tree Regressor (depth=8),Tree,2.58,12.721,3.567,0.7643,0.202
+Naive Baseline (Lag-1 Persistence),Baseline,3.206,20.043,4.477,0.6286,0.0

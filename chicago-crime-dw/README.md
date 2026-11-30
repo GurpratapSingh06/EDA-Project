@@ -333,3 +333,29 @@ docker compose -f chicago-crime-dw/streaming/docker-compose.realtime.yml up -d
 ```powershell
 .\chicago-crime-dw\scripts\manage_platform.ps1 -Target all-down
 ```
+
+
+---
+
+## 8. 16-Page Analytics & ML Platform Extension
+
+### Updated 16-Page Sidebar Structure
+- **OVERVIEW:** `1. Executive Overview`
+- **CRIME ANALYTICS:** `2. Crime Patterns & Trends`, `3. Geographic Hotspots`, `4. Temporal Analysis`, `5. Crime Category Analysis`
+- **DATA ENGINEERING:** `6. Data Quality & ETL`, `7. Data Warehouse Design`, `8. OLAP Explorer`, `9. Architecture Comparison`, `10. Performance Benchmarking`, `11. Real-Time Operations`
+- **MACHINE LEARNING & DATA MINING:** `12. Association Rule Mining`, `13. Decision Tree Analysis`, `14. Regression Analysis`, `15. Model Comparison & Evaluation`
+- **INSIGHTS:** `16. Insights & Recommendations`
+
+### Machine Learning Methodology & Transparency (`ml/experiments.py`)
+1. **Association Rule Mining (`outputs/ml_experiments/arm_*.csv`):**
+   - **Implemented (Library):** Apriori & FP-Growth (`mlxtend`) over 497,919 operational context transactions `[PrimaryType, LocationGroup, DistrictRegion, TimeBand, DayPeriod, DomesticStatus, ArrestStatus]` + Multilevel ARM (`Level 1: CrimeCategoryGroup` vs. `Level 2: PrimaryType`) + Spatiotemporal co-occurrence baskets `(District × Date × TimeBand)`.
+   - **Implemented (Custom Pure-Python):** Vertical bitmask **ECLAT** evaluated on a deterministic 50,000-row sample (`1,127` itemsets in `1.483 s`).
+2. **Decision Tree Classification (`outputs/ml_experiments/dt_*.csv`):**
+   - **Target:** `ArrestFlag (0/1)` with `class_weight='balanced'` on chronological split (Train: Jan 2024–Aug 2025; Test: Sep–Dec 2025).
+   - **Implemented:** `CART (Gini)` at `depth=5` (`ROC-AUC=0.7392`) and `depth=8` (`ROC-AUC=0.8040`), plus `Binary Entropy` proxy (`ROC-AUC=0.7360` / `0.8035`).
+   - **Conceptual Comparison Only:** ID3 (multi-way Information Gain) and C4.5 (Gain Ratio + pessimistic pruning) are documented conceptually and NOT falsely labeled as scikit-learn implementations.
+3. **Regression Analysis (`outputs/ml_experiments/regression_*.csv`):**
+   - **Target:** `AreaDailyIncidentCount` (`Community Area × Date`) using strictly lagged features (`previousdaycount`, `previousweekaverage`) on chronological split (`43,803` train / `9,340` test rows).
+   - **10 Models Evaluated:** Naive Baseline, Simple Linear, Multiple Linear, Polynomial (Degree=2 + Ridge), Ridge, Lasso, ElasticNet, Decision Tree, Random Forest, and Gradient Boosting.
+   - **Selected Best Model:** `Polynomial Regression (Degree=2, Ridge)` (`Test RMSE=3.419`, `MAE=2.463`, `R²=0.7834`), outperforming deeper tree ensembles while retaining fast `0.10 s` training.
+- **Known Limitations:** ECLAT runs on a 50K sample due to Python big-int bitmask memory scaling; ML models operate strictly at aggregate/historical levels and are unsuitable for individual predictive policing.

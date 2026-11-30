@@ -77,6 +77,14 @@ def load_output_table(rel_path: str) -> pd.DataFrame:
     return pd.DataFrame()
 
 
+@st.cache_data(ttl=600)
+def load_ml_json(filename: str) -> Dict[str, Any]:
+    path = OUTPUTS_DIR / "ml_experiments" / filename
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {}
+
+
 @st.cache_data(ttl=120)
 def load_benchmark_payload() -> Dict[str, Any]:
     path = BENCHMARKS_DIR / "results" / "benchmark_results.json"

@@ -1,6 +1,6 @@
 """
 CHICAGO CRIME INTELLIGENCE — Public Safety Analytics Platform
-Enterprise 12-Page Analytics & Three-Architecture Data Warehouse Lab
+16-Page Analytics, Three-Architecture Data Warehouse & Machine Learning Platform
 """
 
 import sys
@@ -27,14 +27,18 @@ from dashboard.views import (
     page_02_crime_patterns,
     page_03_geographic,
     page_04_temporal,
+    page_05_crime_category,
     page_05_data_quality,
     page_06_warehouse_design,
     page_07_olap,
     page_08_architecture_comparison,
     page_09_benchmarks,
     page_10_live_ops,
-    page_11_predictive,
+    page_12_arm,
     page_12_insights,
+    page_13_decision_tree,
+    page_14_regression,
+    page_15_model_comparison,
 )
 
 st.set_page_config(
@@ -48,26 +52,30 @@ inject_global_css()
 
 NAV_GROUPS = [
     ("OVERVIEW", [
-        ("overview", "1. 📊 Executive Overview"),
+        ("overview", "1. Executive Overview"),
     ]),
     ("CRIME ANALYTICS", [
-        ("patterns", "2. ⚖️ Crime Patterns"),
-        ("geographic", "3. 📍 Geographic Hotspots"),
-        ("temporal", "4. 🕒 Temporal Analysis"),
+        ("patterns", "2. Crime Patterns & Trends"),
+        ("geographic", "3. Geographic Hotspots"),
+        ("temporal", "4. Temporal Analysis"),
+        ("categories", "5. Crime Category Analysis"),
     ]),
     ("DATA ENGINEERING", [
-        ("dq_etl", "5. 🛠️ Data Quality & ETL"),
-        ("design", "6. 🏛️ Warehouse Design"),
-        ("olap", "7. 🧊 OLAP Explorer"),
+        ("dq_etl", "6. Data Quality & ETL"),
+        ("design", "7. Data Warehouse Design"),
+        ("olap", "8. OLAP Explorer"),
+        ("arch_comp", "9. Architecture Comparison"),
+        ("benchmarks", "10. Performance Benchmarking"),
+        ("live_ops", "11. Real-Time Operations"),
     ]),
-    ("ARCHITECTURE LAB", [
-        ("arch_comp", "8. 🔬 Architecture Comparison"),
-        ("benchmarks", "9. ⚡ Performance Benchmark"),
-        ("live_ops", "10. 📡 Live Operations"),
+    ("MACHINE LEARNING & DATA MINING", [
+        ("arm", "12. Association Rule Mining"),
+        ("decision_tree", "13. Decision Tree Analysis"),
+        ("regression", "14. Regression Analysis"),
+        ("model_comp", "15. Model Comparison & Evaluation"),
     ]),
-    ("DATA MINING", [
-        ("predictive", "11. 🤖 Predictive Analytics"),
-        ("insights", "12. 💡 Insights & Recommendations"),
+    ("INSIGHTS", [
+        ("insights", "16. Insights & Recommendations"),
     ]),
 ]
 
@@ -87,11 +95,16 @@ bench_payload = load_benchmark_payload()
 # ==========================================
 with st.sidebar:
     st.markdown(
-        f"""
+        """
         <div class="cci-brand-box">
-            <div class="cci-brand-title">🛡️ CHICAGO CRIME INTELLIGENCE</div>
+            <div class="cci-brand-title">Chicago Crime Intelligence</div>
             <div class="cci-brand-sub">Public Safety Analytics Platform</div>
         </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f"""
         <div class="cci-source-box">
             {"Connected to PostgreSQL Batch DW" if "PostgreSQL" in data_source else "Using curated dataset fallback"}
         </div>
@@ -101,7 +114,7 @@ with st.sidebar:
 
     for group_name, items in NAV_GROUPS:
         st.markdown(
-            f"<div style='font-size:10px;font-weight:700;color:{PALETTE['text_muted']};letter-spacing:0.08em;margin:8px 0 3px 4px;'>{group_name}</div>",
+            f"<div style='font-size:10px;font-weight:700;color:{PALETTE['text_muted']};letter-spacing:0.08em;margin:7px 0 2px 4px;'>{group_name}</div>",
             unsafe_allow_html=True,
         )
         for page_key, page_label in items:
@@ -140,10 +153,10 @@ with st.sidebar:
     st.markdown(
         f"""
         <div class="cci-card" style="padding:10px 12px;margin-top:8px;">
-            <div style="font-size:10px;font-weight:700;color:{PALETTE['cyan']};letter-spacing:0.06em;margin-bottom:6px;">
-                PROJECT & INFRASTRUCTURE
+            <div style="font-size:10px;font-weight:700;color:{PALETTE['cyan']};letter-spacing:0.06em;margin-bottom:5px;">
+                INFRASTRUCTURE STATUS
             </div>
-            <div style="font-size:11px;color:{PALETTE['text_secondary']};margin-bottom:6px;">
+            <div style="font-size:11px;color:{PALETTE['text_secondary']};margin-bottom:5px;">
                 Dataset: 2024–2025 ({len(df_all):,} rows)
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;">
@@ -168,7 +181,7 @@ mask = (
 df_filtered = df_all[mask]
 
 # ==========================================
-# ROUTE TO ACTIVE PAGE
+# ROUTE TO ACTIVE PAGE (16 PAGES)
 # ==========================================
 active = st.session_state["active_page"]
 
@@ -180,6 +193,8 @@ elif active == "geographic":
     page_03_geographic.render(df_filtered)
 elif active == "temporal":
     page_04_temporal.render(df_filtered)
+elif active == "categories":
+    page_05_crime_category.render(df_filtered)
 elif active == "dq_etl":
     page_05_data_quality.render()
 elif active == "design":
@@ -192,7 +207,13 @@ elif active == "benchmarks":
     page_09_benchmarks.render(bench_payload)
 elif active == "live_ops":
     page_10_live_ops.render(health)
-elif active == "predictive":
-    page_11_predictive.render()
+elif active == "arm":
+    page_12_arm.render()
+elif active == "decision_tree":
+    page_13_decision_tree.render()
+elif active == "regression":
+    page_14_regression.render()
+elif active == "model_comp":
+    page_15_model_comparison.render()
 elif active == "insights":
     page_12_insights.render(bench_payload)

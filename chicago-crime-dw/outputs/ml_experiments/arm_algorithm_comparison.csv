@@ -1,0 +1,4 @@
+Algorithm,DatasetRows,MinSupport,FrequentItemsets,RuntimeSec,PeakMemMB,Approach
+Apriori (mlxtend),497919,0.02,1123,9.126,1832.97,Horizontal BFS + Candidate Generation
+FP-Growth (mlxtend),497919,0.02,1123,28.344,3.75,Compressed FP-Tree (No Candidate Gen)
+ECLAT (Pure-Python Vertical Tidset),50000,0.02,1127,1.483,0.91,Vertical Bitmask Intersection (50K sample)

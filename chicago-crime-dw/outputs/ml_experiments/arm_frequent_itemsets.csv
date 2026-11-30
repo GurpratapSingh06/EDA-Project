@@ -1,0 +1,61 @@
+itemset,length,support
+Arrest:No,1,0.8506202816120695
+Domestic:No,1,0.8130358552294651
+Weekday,1,0.714013725123966
+"Arrest:No, Domestic:No",2,0.6928014395915801
+"Arrest:No, Weekday",2,0.6074542244822954
+"Domestic:No, Weekday",2,0.5875935644150956
+"Arrest:No, Domestic:No, Weekday",3,0.5004147260899865
+Loc:Street & Outdoor,1,0.3938974009828908
+"Domestic:No, Loc:Street & Outdoor",2,0.3615005653529992
+Loc:Residential,1,0.3502035471632936
+"Arrest:No, Loc:Street & Outdoor",2,0.32105623605445865
+"Arrest:No, Loc:Residential",2,0.31599918862304915
+Time:Night,1,0.3068973065900277
+Region:FarSouth,1,0.2959216258066071
+"Arrest:No, Domestic:No, Loc:Street & Outdoor",3,0.29363410514561605
+Weekend,1,0.28598627487603406
+"Loc:Street & Outdoor, Weekday",2,0.27632406074080323
+"Arrest:No, Time:Night",2,0.2625386860111785
+Time:Afternoon,1,0.2585882442726628
+"Arrest:No, Region:FarSouth",2,0.25683896376719906
+Region:South,1,0.2556540320815233
+"Domestic:No, Loc:Street & Outdoor, Weekday",3,0.25490893097070005
+"Loc:Residential, Weekday",2,0.24983983338655485
+"Arrest:No, Weekend",2,0.24316605712977413
+"Domestic:No, Time:Night",2,0.23943452649929003
+Type:THEFT,1,0.23251573047021704
+"Domestic:No, Region:FarSouth",2,0.23089699328605656
+Time:Morning,1,0.22688228406628388
+"Arrest:No, Loc:Residential, Weekday",3,0.2262858015058674
+"Domestic:No, Weekend",2,0.2254422908143694
+"Arrest:No, Loc:Street & Outdoor, Weekday",3,0.2245566045882965
+"Domestic:No, Type:THEFT",2,0.22152799953406077
+"Arrest:No, Time:Afternoon",2,0.22032499261928146
+"Arrest:No, Region:South",2,0.21966223421881872
+"Domestic:No, Time:Afternoon",2,0.21865403810659967
+"Arrest:No, Type:THEFT",2,0.2141954815943959
+"Region:FarSouth, Weekday",2,0.21223934013363618
+Region:North,1,0.2097670504640313
+Time:Evening,1,0.2076321650710256
+"Arrest:No, Domestic:No, Time:Night",3,0.20747350472667242
+"Arrest:No, Domestic:No, Loc:Street & Outdoor, Weekday",4,0.20639099933924995
+"Domestic:No, Loc:Residential",2,0.20592706845892605
+"Arrest:No, Domestic:No, Type:THEFT",3,0.20362147256883148
+"Time:Night, Weekday",2,0.20318967542913607
+"Arrest:No, Domestic:No, Region:FarSouth",3,0.20123353396837637
+"Domestic:No, Region:South",2,0.19728510058864995
+"Arrest:No, Time:Morning",2,0.19647573199656973
+"Arrest:No, Domestic:No, Loc:Residential",3,0.19455774935280637
+"Arrest:No, Domestic:No, Weekend",3,0.19238671350159364
+"Time:Afternoon, Weekday",2,0.19114956448739653
+Domestic:Yes,1,0.18696414477053497
+"Arrest:No, Domestic:No, Time:Afternoon",3,0.18551611808346338
+"Domestic:No, Region:North",2,0.18469670769743673
+"Arrest:No, Region:FarSouth, Weekday",3,0.18462239842223332
+"Arrest:No, Region:North",2,0.18400984899150263
+"Region:South, Weekday",2,0.1836021521572786
+"Domestic:No, Time:Morning",2,0.18355595990512513
+Type:BATTERY,1,0.17847280380945496
+"Arrest:No, Time:Night, Weekday",3,0.17381742813590162
+"Domestic:No, Time:Evening",2,0.1713913307184502

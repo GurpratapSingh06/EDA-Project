@@ -1,11 +1,7 @@
 """
 Enterprise Dark Navy & Cyan BI Design System for Chicago Crime Intelligence.
-Visual language inspired by modern dark navy BI platforms:
-- Deep navy canvas (#070D1A)
-- Dark blue sidebar (#0A1324) & content panels (#0F1D36)
-- Subtle blue borders (#1C355E)
-- Cyan/turquoise KPI values (#22D3EE)
-- White headings (#F8FAFC) & muted grey-blue descriptions (#94A3B8)
+Cohesive commercial analytics palette with circular active-state sidebar indicators,
+hero banners, uniform KPI cards, and consistent Plotly styling.
 """
 
 from typing import List, Optional, Tuple
@@ -13,27 +9,27 @@ import plotly.graph_objects as go
 import streamlit as st
 
 PALETTE = {
-    "bg_canvas": "#070D1A",        # Deep navy canvas
-    "bg_sidebar": "#0A1324",       # Dark blue sidebar
-    "bg_surface": "#0F1D36",       # Dark blue content panel
-    "bg_hero": "#102140",          # Highlighted dark-blue hero banner
-    "bg_elevated": "#15284A",      # Elevated dark-blue surface
-    "border": "#1C355E",           # Subtle blue border
-    "border_strong": "#274B82",    # Subtle highlighted border
-    "text_primary": "#F8FAFC",     # Crisp white headings
-    "text_secondary": "#94A3B8",   # Muted grey-blue descriptions
-    "text_muted": "#64748B",       # Subtle slate metadata
-    "cyan": "#22D3EE",             # Primary cyan/turquoise KPI & accent
-    "accent_blue": "#38BDF8",      # Secondary sky-blue accent
-    "primary_blue": "#0EA5E9",     # Active focus blue
-    "teal": "#14B8A6",             # Positive / online
-    "amber": "#F59E0B",            # Warning / replay
-    "red": "#EF4444",              # Offline / high-severity
+    "bg_canvas": "#080E1A",        # Deep navy background
+    "bg_sidebar": "#0B1425",       # Dark blue sidebar
+    "bg_surface": "#111F35",       # Content panels
+    "bg_hero": "#12233F",          # Highlighted dark-blue hero banner
+    "bg_elevated": "#162742",      # Elevated cards
+    "border": "#263B58",           # Subtle borders
+    "border_strong": "#33527A",    # Highlighted border
+    "text_primary": "#F1F5F9",     # Crisp light headings
+    "text_secondary": "#A5B4C8",   # Readable light-grey descriptions
+    "text_muted": "#7C8EA6",       # Muted metadata
+    "cyan": "#22D3EE",             # Primary cyan
+    "accent_blue": "#38BDF8",      # Secondary blue
+    "primary_blue": "#38BDF8",     # Primary bar blue
+    "teal": "#34D399",             # Success
+    "amber": "#FBBF24",            # Warning
+    "red": "#FB7185",              # Danger
     "purple": "#818CF8",           # Secondary indigo
 }
 
 CHART_COLORS = [
-    "#06B6D4", "#0284C7", "#14B8A6", "#F97316", "#38BDF8", "#818CF8", "#2DD4BF"
+    "#22D3EE", "#38BDF8", "#34D399", "#FBBF24", "#818CF8", "#FB7185", "#2DD4BF"
 ]
 
 
@@ -43,7 +39,7 @@ def inject_global_css() -> None:
         <style>
         /* Top Header & Canvas */
         header[data-testid="stHeader"] {{
-            background-color: rgba(7, 13, 26, 0.92) !important;
+            background-color: rgba(8, 14, 26, 0.94) !important;
             border-bottom: 1px solid {PALETTE["border"]};
         }}
         .stApp {{
@@ -54,24 +50,17 @@ def inject_global_css() -> None:
         section[data-testid="stSidebar"] {{
             background-color: {PALETTE["bg_sidebar"]};
             border-right: 1px solid {PALETTE["border"]};
-            min-width: 265px;
+            min-width: 270px;
         }}
         section[data-testid="stSidebar"] .block-container {{
-            padding: 0.75rem 0.85rem 1.2rem 0.85rem;
+            padding: 0.7rem 0.8rem 1.2rem 0.8rem;
         }}
         section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
-            gap: 0.25rem;
+            gap: 0.18rem;
         }}
         .block-container {{
-            padding: 3.4rem 2rem 2.5rem 2rem !important;
+            padding: 3.3rem 2rem 2.4rem 2rem !important;
             max-width: 1440px;
-        }}
-        code {{
-            background-color: {PALETTE["bg_elevated"]} !important;
-            color: {PALETTE["cyan"]} !important;
-            padding: 1px 6px;
-            border-radius: 4px;
-            font-size: 11.5px;
         }}
         h1, h2, h3, h4 {{
             color: {PALETTE["text_primary"]};
@@ -80,14 +69,21 @@ def inject_global_css() -> None:
         p, li, span {{
             color: {PALETTE["text_secondary"]};
         }}
+        code {{
+            background-color: {PALETTE["bg_elevated"]} !important;
+            color: {PALETTE["cyan"]} !important;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 11.5px;
+        }}
 
-        /* Compact Sidebar Navigation Buttons */
+        /* Compact Sidebar Navigation with Circular Selection Indicators */
         section[data-testid="stSidebar"] div[data-testid="stButton"] > button {{
             justify-content: flex-start !important;
             text-align: left !important;
-            padding: 0.28rem 0.65rem !important;
-            min-height: 1.95rem !important;
-            font-size: 12.5px;
+            padding: 0.24rem 0.6rem !important;
+            min-height: 1.85rem !important;
+            font-size: 12.2px;
             font-weight: 500;
             border-radius: 7px;
             margin-bottom: 0px;
@@ -102,6 +98,16 @@ def inject_global_css() -> None:
             background-color: transparent;
             color: {PALETTE["text_secondary"]};
         }}
+        section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="secondary"]::before {{
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            min-width: 8px;
+            border-radius: 50%;
+            border: 1.5px solid {PALETTE["border_strong"]};
+            margin-right: 8px;
+        }}
         section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="secondary"]:hover {{
             background-color: {PALETTE["bg_surface"]};
             border-color: {PALETTE["border"]};
@@ -113,18 +119,31 @@ def inject_global_css() -> None:
             color: {PALETTE["text_primary"]};
             font-weight: 600;
         }}
+        section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="primary"]::before {{
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            min-width: 8px;
+            border-radius: 50%;
+            background-color: {PALETTE["red"]};
+            box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.25);
+            margin-right: 8px;
+        }}
+
+        /* High-contrast Primary Buttons inside Main Content */
         div[data-testid="stMain"] div[data-testid="stButton"] > button[kind="primary"] p,
         div[data-testid="stMain"] div[data-testid="stButton"] > button[kind="primary"] span {{
-            color: #070D1A !important;
+            color: #080E1A !important;
             font-weight: 700 !important;
         }}
 
         /* Hero Banner */
         .cci-hero {{
-            background: linear-gradient(180deg, #112447 0%, #0E1C38 100%);
+            background-color: {PALETTE["bg_hero"]};
             border: 1px solid {PALETTE["border_strong"]};
             border-radius: 10px;
-            padding: 18px 22px;
+            padding: 17px 22px;
             margin-bottom: 14px;
         }}
         .cci-hero-title {{
@@ -143,7 +162,7 @@ def inject_global_css() -> None:
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-top: 12px;
+            margin-top: 11px;
         }}
         .cci-hero-pill {{
             display: inline-flex;
@@ -153,32 +172,30 @@ def inject_global_css() -> None:
             border-radius: 7px;
             font-size: 11.5px;
             font-weight: 500;
-            background-color: rgba(14, 165, 233, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            background-color: rgba(34, 211, 238, 0.10);
+            border: 1px solid rgba(34, 211, 238, 0.30);
             color: #BAE6FD;
         }}
         .cci-hero-pill-amber {{
-            background-color: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.35);
+            background-color: rgba(251, 191, 36, 0.10);
+            border: 1px solid rgba(251, 191, 36, 0.30);
             color: #FDE68A;
         }}
 
-        /* Dark-Blue Surface Cards */
+        /* Content Panels & Elevated Cards */
         .cci-card {{
             background-color: {PALETTE["bg_surface"]};
             border: 1px solid {PALETTE["border"]};
             border-radius: 10px;
-            padding: 14px 16px;
+            padding: 15px 17px;
             margin-bottom: 12px;
         }}
-
-        /* Uniform Cyan KPI Cards */
         .cci-kpi {{
             background-color: {PALETTE["bg_surface"]};
             border: 1px solid {PALETTE["border"]};
             border-radius: 10px;
             padding: 13px 15px;
-            min-height: 108px;
+            min-height: 106px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -216,24 +233,24 @@ def inject_global_css() -> None:
             border: 1px solid transparent;
         }}
         .cci-pill-online {{
-            background-color: rgba(20, 184, 166, 0.14);
-            color: #2DD4BF;
-            border-color: rgba(20, 184, 166, 0.38);
+            background-color: rgba(52, 211, 153, 0.14);
+            color: #34D399;
+            border-color: rgba(52, 211, 153, 0.35);
         }}
         .cci-pill-offline {{
-            background-color: rgba(239, 68, 68, 0.14);
-            color: #F87171;
-            border-color: rgba(239, 68, 68, 0.38);
+            background-color: rgba(251, 113, 133, 0.14);
+            color: #FB7185;
+            border-color: rgba(251, 113, 133, 0.35);
         }}
         .cci-pill-warn {{
-            background-color: rgba(245, 158, 11, 0.14);
+            background-color: rgba(251, 191, 36, 0.14);
             color: #FBBF24;
-            border-color: rgba(245, 158, 11, 0.38);
+            border-color: rgba(251, 191, 36, 0.35);
         }}
         .cci-pill-info {{
             background-color: rgba(34, 211, 238, 0.14);
             color: #22D3EE;
-            border-color: rgba(34, 211, 238, 0.38);
+            border-color: rgba(34, 211, 238, 0.35);
         }}
 
         /* Section Header */
@@ -254,32 +271,32 @@ def inject_global_css() -> None:
             margin-top: 2px;
         }}
 
-        /* Sidebar Brand & Status Box */
+        /* Sidebar Brand & Source Box */
         .cci-brand-box {{
-            padding: 4px 2px 10px 2px;
-            margin-bottom: 6px;
+            padding: 4px 2px 8px 2px;
+            margin-bottom: 4px;
         }}
         .cci-brand-title {{
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             letter-spacing: 0.03em;
             color: {PALETTE["text_primary"]};
             margin: 0;
         }}
         .cci-brand-sub {{
-            font-size: 11.5px;
+            font-size: 11px;
             color: {PALETTE["cyan"]};
-            margin-top: 3px;
+            margin-top: 2px;
             font-weight: 500;
         }}
         .cci-source-box {{
             background-color: {PALETTE["bg_surface"]};
             border: 1px solid {PALETTE["border"]};
             border-radius: 8px;
-            padding: 8px 11px;
+            padding: 7px 10px;
             font-size: 11.5px;
             color: #BAE6FD;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }}
 
         /* Framed Chart Containers */
@@ -374,10 +391,10 @@ def style_plotly_fig(fig: go.Figure, height: int = 355, title: Optional[str] = N
         font=dict(family="Inter, Segoe UI, sans-serif", size=11.5, color="#CBD5E1"),
         legend=dict(font=dict(color="#CBD5E1", size=11)),
         height=height,
-        margin=dict(l=46, r=20, t=44 if title_text else 20, b=40),
-        hoverlabel=dict(bgcolor="#0A1324", bordercolor=PALETTE["cyan"], font_color="#F8FAFC"),
-        xaxis=dict(gridcolor="#1B2E4B", zerolinecolor="#274B82", showline=False),
-        yaxis=dict(gridcolor="#1B2E4B", zerolinecolor="#274B82", showline=False),
+        margin=dict(l=48, r=20, t=44 if title_text else 20, b=42),
+        hoverlabel=dict(bgcolor="#0B1425", bordercolor=PALETTE["cyan"], font_color="#F1F5F9"),
+        xaxis=dict(gridcolor="#1B2E4B", zerolinecolor="#263B58", showline=False),
+        yaxis=dict(gridcolor="#1B2E4B", zerolinecolor="#263B58", showline=False),
     )
     if title_text:
         layout_kwargs["title"] = dict(

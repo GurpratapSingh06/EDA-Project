@@ -115,7 +115,7 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         fig_dist.update_yaxes(autorange="reversed", title="")
         st.plotly_chart(fig_dist, width="stretch")
 
-    # Row 3: Top 5 Community Areas + Executive Insights
+    # Row 3: Top 5 Community Areas + Year-over-Year Monthly Comparison
     r3_c1, r3_c2 = st.columns([5, 7])
     with r3_c1:
         ca_top5 = (
@@ -131,19 +131,35 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
             ca_top5, x="Incidents", y="AreaLabel", orientation="h",
             color_discrete_sequence=[PALETTE["teal"]],
         )
-        style_plotly_fig(fig_ca, height=280, title="Top 5 Chicago Community Areas")
+        style_plotly_fig(fig_ca, height=310, title="Top 5 Chicago Community Areas")
         fig_ca.update_yaxes(autorange="reversed", title="")
         st.plotly_chart(fig_ca, width="stretch")
 
     with r3_c2:
-        render_section_heading("Executive Intelligence Brief", "Key empirical observations across 497,919 verified incidents")
-        st.markdown(
-            f"""
-            <div class="cci-card">
-                <b>1. Property Dominance vs. Clearance Gap:</b> Property crimes represent <b>54.38%</b> of incidents (270,758) with a <b>6.56%</b> arrest rate, whereas proactive substance offenses yield <b>96.48%</b>.<br><br>
-                <b>2. Diurnal & Seasonal Surges:</b> Hourly volume surges <b>4.02x</b> from 05:00 (7,159) to 18:00 (28,812), and July peaks exceed February troughs by <b>41.5%</b>.<br><br>
-                <b>3. Spatial Concentration:</b> Top 5 Community Areas (led by Area 25 Austin with 30,123 incidents) account for <b>22.02%</b> of all citywide crime.
-            </div>
-            """,
-            unsafe_allow_html=True,
+        yoy = (
+            df.groupby(["year", "month"])
+            .agg(Incidents=("incidentcount", "sum"))
+            .reset_index()
+            .sort_values(["year", "month"])
         )
+        yoy["Year"] = yoy["year"].astype(str)
+        fig_yoy = px.line(
+            yoy, x="month", y="Incidents", color="Year", markers=True,
+            color_discrete_map={"2024": PALETTE["accent_blue"], "2025": PALETTE["teal"]},
+        )
+        style_plotly_fig(fig_yoy, height=310, title="Year-over-Year Monthly Comparison (2024 vs. 2025)")
+        fig_yoy.update_xaxes(dtick=1, title="Month (1–12)")
+        fig_yoy.update_layout(legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center"))
+        st.plotly_chart(fig_yoy, width="stretch")
+
+    render_section_heading("Executive Intelligence Brief", "Key empirical observations across 497,919 verified incidents")
+    st.markdown(
+        """
+        <div class="cci-card">
+            <b>1. Property Dominance vs. Clearance Gap:</b> Property crimes represent <b>54.38%</b> of incidents (270,758) with a <b>6.56%</b> arrest rate, whereas proactive substance offenses yield <b>96.48%</b>.<br>
+            <b>2. Diurnal & Seasonal Surges:</b> Hourly volume surges <b>4.02x</b> from 05:00 (7,159) to 18:00 (28,812), and July peaks exceed February troughs by <b>41.5%</b>.<br>
+            <b>3. Spatial & Multi-Year Stability:</b> Top 5 Community Areas (led by Area 25 Austin with 30,123 incidents) account for <b>22.02%</b> of crime; total volume held steady from 2024 (251,467) to 2025 (246,452).
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
