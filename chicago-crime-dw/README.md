@@ -348,14 +348,14 @@ docker compose -f chicago-crime-dw/streaming/docker-compose.realtime.yml up -d
 
 ### Machine Learning Methodology & Transparency (`ml/experiments.py`)
 1. **Association Rule Mining (`outputs/ml_experiments/arm_*.csv`):**
-   - **Implemented (Library):** Apriori & FP-Growth (`mlxtend`) over 497,919 operational context transactions `[PrimaryType, LocationGroup, DistrictRegion, TimeBand, DayPeriod, DomesticStatus, ArrestStatus]` + Multilevel ARM (`Level 1: CrimeCategoryGroup` vs. `Level 2: PrimaryType`) + Spatiotemporal co-occurrence baskets `(District × Date × TimeBand)`.
-   - **Implemented (Custom Pure-Python):** Vertical bitmask **ECLAT** evaluated on a deterministic 50,000-row sample (`1,127` itemsets in `1.483 s`).
+   - **Implemented (Library, 497,919 rows):** Apriori (`12.248 s`) & FP-Growth (`3.346 s`, `1,123` itemsets, `5,410` rules) over operational context transactions `[PrimaryType, LocationGroup, DistrictRegion, TimeBand, DayPeriod, DomesticStatus, ArrestStatus]` + Multilevel ARM (`Level 1: CrimeCategoryGroup` vs. `Level 2: PrimaryType`) + Spatiotemporal co-occurrence baskets `(District × Date × TimeBand)`.
+   - **Implemented (Matched 50,000-Row Sample):** Apriori (`0.461 s`), FP-Growth (`0.381 s`), and custom Pure-Python Vertical Bitmask **ECLAT** (`0.363 s`), all returning `1,127` itemsets on the identical 50K sample.
 2. **Decision Tree Classification (`outputs/ml_experiments/dt_*.csv`):**
-   - **Target:** `ArrestFlag (0/1)` with `class_weight='balanced'` on chronological split (Train: Jan 2024–Aug 2025; Test: Sep–Dec 2025).
+   - **Target:** `ArrestFlag (0/1)` with `class_weight='balanced'` on chronological split (Train: Jan 2024–Aug 2025; Test: Sep–Dec 2025) with training-only one-hot encoding.
    - **Implemented:** `CART (Gini)` at `depth=5` (`ROC-AUC=0.7392`) and `depth=8` (`ROC-AUC=0.8040`), plus `Binary Entropy` proxy (`ROC-AUC=0.7360` / `0.8035`).
    - **Conceptual Comparison Only:** ID3 (multi-way Information Gain) and C4.5 (Gain Ratio + pessimistic pruning) are documented conceptually and NOT falsely labeled as scikit-learn implementations.
 3. **Regression Analysis (`outputs/ml_experiments/regression_*.csv`):**
-   - **Target:** `AreaDailyIncidentCount` (`Community Area × Date`) using strictly lagged features (`previousdaycount`, `previousweekaverage`) on chronological split (`43,803` train / `9,340` test rows).
+   - **Target:** `AreaDailyIncidentCount` (`Community Area × Date`) using strictly lagged features (`previousdaycount`, `previousweekaverage`) on chronological split (`44,437` train / `8,959` test rows).
    - **10 Models Evaluated:** Naive Baseline, Simple Linear, Multiple Linear, Polynomial (Degree=2 + Ridge), Ridge, Lasso, ElasticNet, Decision Tree, Random Forest, and Gradient Boosting.
-   - **Selected Best Model:** `Polynomial Regression (Degree=2, Ridge)` (`Test RMSE=3.419`, `MAE=2.463`, `R²=0.7834`), outperforming deeper tree ensembles while retaining fast `0.10 s` training.
-- **Known Limitations:** ECLAT runs on a 50K sample due to Python big-int bitmask memory scaling; ML models operate strictly at aggregate/historical levels and are unsuitable for individual predictive policing.
+   - **Best on Test Split:** `Polynomial Regression (Degree=2, Ridge)` (`Test RMSE=3.419`, `MAE=2.463`, `R²=0.7834`). Across a 3-fold chronological stability check (`Spring 2025`, `Summer 2025`, `Fall 2025`), `Ridge` and `Polynomial (Degree=2, Ridge)` perform within ~0.2% RMSE (`Ridge` slightly better in Spring `3.350 vs 3.353` and Summer `3.668 vs 3.669`; `Poly2` slightly better in Fall `3.419 vs 3.425`).
+- **Known Limitations:** ECLAT runs on a 50K sample due to Python big-int bitmask memory scaling; Regression forecasts aggregate `AreaDailyIncidentCount`, whereas the Decision Tree predicts individual incident `ArrestFlag (0/1)` strictly for historical operational pattern analysis and must never be used for individual predictive policing or automated enforcement.

@@ -273,13 +273,15 @@ def run_decision_tree_experiments() -> Dict[str, Any]:
     df["date"] = pd.to_datetime(df["date"])
 
     feature_cols = ["primarytype", "locationgroup", "district", "hour", "dayofweek", "isweekend", "domesticflag", "isnightincident"]
-    X_raw = pd.get_dummies(df[feature_cols], columns=["primarytype", "locationgroup", "district"], drop_first=True)
-    y = df["arrestflag"].astype(int).values
-
+    cat_cols = ["primarytype", "locationgroup", "district"]
     train_mask = df["date"] < "2025-09-01"
     test_mask = df["date"] >= "2025-09-01"
-    X_train, y_train = X_raw[train_mask], y[train_mask]
-    X_test, y_test = X_raw[test_mask], y[test_mask]
+    X_train = pd.get_dummies(df.loc[train_mask, feature_cols], columns=cat_cols, drop_first=True)
+    X_test = pd.get_dummies(df.loc[test_mask, feature_cols], columns=cat_cols, drop_first=True).reindex(
+        columns=X_train.columns, fill_value=0
+    )
+    y = df["arrestflag"].astype(int).values
+    y_train, y_test = y[train_mask], y[test_mask]
 
     configs = [
         ("CART (Gini, depth=5, Balanced)", "gini", 5, "Implemented (scikit-learn CART)"),
@@ -467,11 +469,22 @@ def run_arm_experiments() -> Dict[str, Any]:
     t_fp = time.perf_counter() - t0
     peak_fp = max(proc.memory_info().rss - mem_before, 0)
 
-    # ECLAT (on deterministic 50,000-row stratified sample for Python bitmask memory safety,
-    # and explicitly logged with exact sample size!)
-    df_eclat_sample = df_bool_l2.sample(n=50000, random_state=42)
+    # Matched 50,000-row sample comparison (Apriori, FP-Growth, ECLAT on identical sample)
+    df_sample_50k = df_bool_l2.sample(n=50000, random_state=42)
     mem_before = proc.memory_info().rss
-    fi_ec, t_ec = _eclat_vertical(df_eclat_sample, min_support=min_sup)
+    t0 = time.perf_counter()
+    fi_ap_50k = apriori(df_sample_50k, min_support=min_sup, use_colnames=True)
+    t_ap_50k = time.perf_counter() - t0
+    peak_ap_50k = max(proc.memory_info().rss - mem_before, 0)
+
+    mem_before = proc.memory_info().rss
+    t0 = time.perf_counter()
+    fi_fp_50k = fpgrowth(df_sample_50k, min_support=min_sup, use_colnames=True)
+    t_fp_50k = time.perf_counter() - t0
+    peak_fp_50k = max(proc.memory_info().rss - mem_before, 0)
+
+    mem_before = proc.memory_info().rss
+    fi_ec, t_ec = _eclat_vertical(df_sample_50k, min_support=min_sup)
     peak_ec = max(proc.memory_info().rss - mem_before, 0)
 
     # Rules from full 497,919 FP-Growth itemsets
@@ -529,6 +542,7 @@ def run_arm_experiments() -> Dict[str, Any]:
     algo_comp = pd.DataFrame([
         {
             "Algorithm": "Apriori (mlxtend)",
+            "Scope": "Full (497,919)",
             "DatasetRows": len(df_bool_l2),
             "MinSupport": min_sup,
             "FrequentItemsets": len(fi_ap),
@@ -538,6 +552,7 @@ def run_arm_experiments() -> Dict[str, Any]:
         },
         {
             "Algorithm": "FP-Growth (mlxtend)",
+            "Scope": "Full (497,919)",
             "DatasetRows": len(df_bool_l2),
             "MinSupport": min_sup,
             "FrequentItemsets": len(fi_fp),
@@ -546,8 +561,29 @@ def run_arm_experiments() -> Dict[str, Any]:
             "Approach": "Compressed FP-Tree (No Candidate Gen)",
         },
         {
+            "Algorithm": "Apriori (mlxtend)",
+            "Scope": "Sample (50,000)",
+            "DatasetRows": len(df_sample_50k),
+            "MinSupport": min_sup,
+            "FrequentItemsets": len(fi_ap_50k),
+            "RuntimeSec": round(t_ap_50k, 3),
+            "PeakMemMB": round(peak_ap_50k / (1024 * 1024), 2),
+            "Approach": "Horizontal BFS + Candidate Generation (50K sample)",
+        },
+        {
+            "Algorithm": "FP-Growth (mlxtend)",
+            "Scope": "Sample (50,000)",
+            "DatasetRows": len(df_sample_50k),
+            "MinSupport": min_sup,
+            "FrequentItemsets": len(fi_fp_50k),
+            "RuntimeSec": round(t_fp_50k, 3),
+            "PeakMemMB": round(peak_fp_50k / (1024 * 1024), 2),
+            "Approach": "Compressed FP-Tree (50K sample)",
+        },
+        {
             "Algorithm": "ECLAT (Pure-Python Vertical Tidset)",
-            "DatasetRows": len(df_eclat_sample),
+            "Scope": "Sample (50,000)",
+            "DatasetRows": len(df_sample_50k),
             "MinSupport": min_sup,
             "FrequentItemsets": len(fi_ec),
             "RuntimeSec": round(t_ec, 3),

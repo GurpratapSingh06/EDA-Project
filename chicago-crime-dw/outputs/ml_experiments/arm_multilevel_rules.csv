@@ -1,16 +1,16 @@
 Level,antecedents_str,consequents_str,support,confidence,lift
-"Level 1 (CrimeCategoryGroup, sup>=0.05)",Domestic:Yes,"Cat:Violent Crime, Loc:Residential",0.09597946653973839,0.5133576101318037,3.764292352132681
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Cat:Violent Crime, Loc:Residential",Domestic:Yes,0.09597946653973839,0.7037877002827522,3.764292352132681
+"Level 1 (CrimeCategoryGroup, sup>=0.05)",Domestic:Yes,"Cat:Violent Crime, Loc:Residential",0.09597946653973839,0.5133576101318037,3.764292352132681
 "Level 1 (CrimeCategoryGroup, sup>=0.05)",Domestic:Yes,"Cat:Violent Crime, Loc:Residential, Weekday",0.0638336757585069,0.3414220188413737,3.7074303266776716
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Cat:Violent Crime, Loc:Residential, Weekday",Domestic:Yes,0.0638336757585069,0.6931565403236358,3.707430326677671
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Cat:Violent Crime, Loc:Residential","Domestic:Yes, Weekday",0.0638336757585069,0.46807257304429783,3.702515250887949
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Domestic:Yes, Weekday","Cat:Violent Crime, Loc:Residential",0.0638336757585069,0.5049327211781339,3.7025152508879486
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Arrest:No, Cat:Violent Crime, Loc:Residential",Domestic:Yes,0.07744833999104273,0.6797278479897062,3.6356053660660472
 "Level 1 (CrimeCategoryGroup, sup>=0.05)",Domestic:Yes,"Arrest:No, Cat:Violent Crime, Loc:Residential",0.07744833999104273,0.41424167230618847,3.6356053660660472
-"Level 1 (CrimeCategoryGroup, sup>=0.05)","Cat:Violent Crime, Loc:Residential","Arrest:No, Domestic:Yes",0.07744833999104273,0.5679046889726673,3.5984593582237636
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Arrest:No, Domestic:Yes","Cat:Violent Crime, Loc:Residential",0.07744833999104273,0.49074203687914386,3.5984593582237636
-"Level 1 (CrimeCategoryGroup, sup>=0.05)","Arrest:No, Cat:Violent Crime, Loc:Residential","Domestic:Yes, Weekday",0.05168109672456765,0.4535808083478752,3.58788349741474
+"Level 1 (CrimeCategoryGroup, sup>=0.05)","Cat:Violent Crime, Loc:Residential","Arrest:No, Domestic:Yes",0.07744833999104273,0.5679046889726673,3.5984593582237636
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Domestic:Yes, Weekday","Arrest:No, Cat:Violent Crime, Loc:Residential",0.05168109672456765,0.4088042321317934,3.58788349741474
+"Level 1 (CrimeCategoryGroup, sup>=0.05)","Arrest:No, Cat:Violent Crime, Loc:Residential","Domestic:Yes, Weekday",0.05168109672456765,0.4535808083478752,3.58788349741474
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Arrest:No, Cat:Violent Crime, Loc:Residential, Weekday",Domestic:Yes,0.05168109672456765,0.6693458187020419,3.5800758456844446
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Cat:Violent Crime, Loc:Residential, Weekday","Arrest:No, Domestic:Yes",0.05168109672456765,0.5611942251493872,3.5559393160198747
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Arrest:No, Domestic:Yes","Cat:Violent Crime, Loc:Residential, Weekday",0.05168109672456765,0.32747101716699967,3.5559393160198742
@@ -24,8 +24,8 @@ Level,antecedents_str,consequents_str,support,confidence,lift
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Domestic:Yes, Weekday",Loc:Residential,0.09777092257977703,0.7733807806567429,2.208375063363163
 "Level 1 (CrimeCategoryGroup, sup>=0.05)","Cat:Violent Crime, Domestic:Yes",Loc:Residential,0.09597946653973839,0.7729132635732885,2.2070400766468907
 "Level 1 (CrimeCategoryGroup, sup>=0.05)",Domestic:Yes,Loc:Residential,0.14427647870436758,0.7716799329702555,2.2035183230466684
-"Level 2 (PrimaryType, sup>=0.02)","Arrest:No, Time:Afternoon, Weekday","Domestic:No, Loc:Residential",0.04290657717419902,0.26348634715473224,1.2795129320616094
 "Level 2 (PrimaryType, sup>=0.02)","Domestic:No, Loc:Residential, Weekday","Arrest:No, Time:Afternoon",0.04290657717419902,0.28215219630735094,1.2806182038317644
+"Level 2 (PrimaryType, sup>=0.02)","Arrest:No, Time:Afternoon, Weekday","Domestic:No, Loc:Residential",0.04290657717419902,0.26348634715473224,1.2795129320616094
 "Level 2 (PrimaryType, sup>=0.02)","Domestic:No, Loc:Residential","Arrest:No, Time:Afternoon, Weekday",0.04290657717419902,0.20835812161700884,1.2795129320616097
 "Level 2 (PrimaryType, sup>=0.02)","Arrest:No, Domestic:No",Type:THEFT,0.20362147256883148,0.29391029078818065,1.2640447602998957
 "Level 2 (PrimaryType, sup>=0.02)",Type:THEFT,"Arrest:No, Domestic:No",0.20362147256883148,0.8757320296439616,1.2640447602998957
@@ -39,10 +39,10 @@ Level,antecedents_str,consequents_str,support,confidence,lift
 "Level 2 (PrimaryType, sup>=0.02)",Type:THEFT,"Arrest:No, Time:Afternoon",0.0669606903934174,0.2879834850657315,1.3070849640892217
 "Level 2 (PrimaryType, sup>=0.02)","Arrest:No, Domestic:No, Time:Afternoon",Type:THEFT,0.06460890225116937,0.34826570822327113,1.4978156854978055
 "Level 2 (PrimaryType, sup>=0.02)","Time:Afternoon, Type:THEFT","Arrest:No, Domestic:No",0.06460890225116937,0.8761609063921345,1.2646638074375947
-"Level 2 (PrimaryType, sup>=0.02)","Arrest:No, Type:THEFT","Domestic:No, Time:Afternoon",0.06460890225116937,0.301635224843416,1.3795090520869355
-"Level 2 (PrimaryType, sup>=0.02)","Domestic:No, Type:THEFT","Arrest:No, Time:Afternoon",0.06460890225116937,0.2916511790250492,1.3237317090440957
 "Level 2 (PrimaryType, sup>=0.02)","Arrest:No, Time:Afternoon","Domestic:No, Type:THEFT",0.06460890225116937,0.2932436374243419,1.3237317090440957
 "Level 2 (PrimaryType, sup>=0.02)","Domestic:No, Time:Afternoon","Arrest:No, Type:THEFT",0.06460890225116937,0.2954846057755897,1.3795090520869355
+"Level 2 (PrimaryType, sup>=0.02)","Arrest:No, Type:THEFT","Domestic:No, Time:Afternoon",0.06460890225116937,0.301635224843416,1.3795090520869355
+"Level 2 (PrimaryType, sup>=0.02)","Domestic:No, Type:THEFT","Arrest:No, Time:Afternoon",0.06460890225116937,0.2916511790250492,1.3237317090440957
 "Level 2 (PrimaryType, sup>=0.02)",Type:THEFT,"Arrest:No, Domestic:No, Time:Afternoon",0.06460890225116937,0.27786895157807456,1.4978156854978057
 "Level 2 (PrimaryType, sup>=0.02)","Domestic:No, Type:THEFT, Weekday",Time:Afternoon,0.05289213707450409,0.32749701551929966,1.266480680281728
 "Level 2 (PrimaryType, sup>=0.02)","Domestic:No, Time:Afternoon, Weekday",Type:THEFT,0.05289213707450409,0.3229033840117705,1.3887378000566342
@@ -51,6 +51,6 @@ Level,antecedents_str,consequents_str,support,confidence,lift
 "Level 2 (PrimaryType, sup>=0.02)",Type:THEFT,"Domestic:No, Time:Afternoon, Weekday",0.05289213707450409,0.22747767201616945,1.388737800056634
 "Level 2 (PrimaryType, sup>=0.02)",Time:Afternoon,"Domestic:No, Type:THEFT, Weekday",0.05289213707450409,0.20454192425984036,1.266480680281728
 "Level 2 (PrimaryType, sup>=0.02)","Arrest:No, Time:Afternoon, Weekday",Type:THEFT,0.04960847045402967,0.3046422140549074,1.310200447250725
-"Level 2 (PrimaryType, sup>=0.02)","Type:THEFT, Weekday","Arrest:No, Time:Afternoon",0.04960847045402967,0.2936854245187678,1.3329646402224198
 "Level 2 (PrimaryType, sup>=0.02)","Arrest:No, Time:Afternoon","Type:THEFT, Weekday",0.04960847045402967,0.2251604317071392,1.3329646402224196
+"Level 2 (PrimaryType, sup>=0.02)","Type:THEFT, Weekday","Arrest:No, Time:Afternoon",0.04960847045402967,0.2936854245187678,1.3329646402224198
 "Level 2 (PrimaryType, sup>=0.02)",Type:THEFT,"Arrest:No, Time:Afternoon, Weekday",0.04960847045402967,0.21335533021231018,1.310200447250725

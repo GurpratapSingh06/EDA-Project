@@ -1,4 +1,6 @@
-Algorithm,DatasetRows,MinSupport,FrequentItemsets,RuntimeSec,PeakMemMB,Approach
-Apriori (mlxtend),497919,0.02,1123,9.126,1832.97,Horizontal BFS + Candidate Generation
-FP-Growth (mlxtend),497919,0.02,1123,28.344,3.75,Compressed FP-Tree (No Candidate Gen)
-ECLAT (Pure-Python Vertical Tidset),50000,0.02,1127,1.483,0.91,Vertical Bitmask Intersection (50K sample)
+Algorithm,Scope,DatasetRows,MinSupport,FrequentItemsets,RuntimeSec,PeakMemMB,Approach
+Apriori (mlxtend),"Full (497,919)",497919,0.02,1123,12.248,0.0,Horizontal BFS + Candidate Generation
+FP-Growth (mlxtend),"Full (497,919)",497919,0.02,1123,3.346,16.28,Compressed FP-Tree (No Candidate Gen)
+Apriori (mlxtend),"Sample (50,000)",50000,0.02,1127,0.461,0.98,Horizontal BFS + Candidate Generation (50K sample)
+FP-Growth (mlxtend),"Sample (50,000)",50000,0.02,1127,0.381,2.39,Compressed FP-Tree (50K sample)
+ECLAT (Pure-Python Vertical Tidset),"Sample (50,000)",50000,0.02,1127,0.363,2.27,Vertical Bitmask Intersection (50K sample)

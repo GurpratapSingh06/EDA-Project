@@ -46,20 +46,42 @@ def render() -> None:
     )
 
     # Algorithm Comparison Section
-    render_section_heading("Algorithm Runtime & Memory Comparison", "Apriori vs. FP-Growth vs. Vertical Bitmask ECLAT")
+    render_section_heading(
+        "Algorithm Runtime & Memory Comparison",
+        "Dataset-size-matched comparisons: Full 497,919-row benchmark vs. 50,000-row sample benchmark",
+    )
     if not comp_df.empty:
-        c1, c2 = st.columns(2)
-        with c1:
-            fig_rt = px.bar(
-                comp_df, x="Algorithm", y="RuntimeSec", text="RuntimeSec",
-                color="Algorithm", color_discrete_sequence=CHART_COLORS,
-            )
-            fig_rt.update_traces(texttemplate="%{text:.3f} s", textposition="outside")
-            style_plotly_fig(fig_rt, height=330, title="Execution Runtime Comparison (Seconds)")
-            fig_rt.update_layout(showlegend=False)
-            st.plotly_chart(fig_rt, width="stretch")
-        with c2:
-            st.dataframe(comp_df, width="stretch", hide_index=True, height=330)
+        has_scope = "Scope" in comp_df.columns
+        full_comp = comp_df[comp_df["Scope"].str.startswith("Full")] if has_scope else comp_df[comp_df["DatasetRows"] == 497919]
+        samp_comp = comp_df[comp_df["Scope"].str.startswith("Sample")] if has_scope else comp_df[comp_df["DatasetRows"] == 50000]
+
+        t_full, t_samp = st.tabs(["Full Dataset (497,919 rows: Apriori vs. FP-Growth)", "Matched 50K Sample (50,000 rows: Apriori vs. FP-Growth vs. ECLAT)"])
+        with t_full:
+            c1, c2 = st.columns(2)
+            with c1:
+                fig_rt = px.bar(
+                    full_comp, x="Algorithm", y="RuntimeSec", text="RuntimeSec",
+                    color="Algorithm", color_discrete_sequence=CHART_COLORS,
+                )
+                fig_rt.update_traces(texttemplate="%{text:.3f} s", textposition="outside")
+                style_plotly_fig(fig_rt, height=330, title="Full-Dataset Runtime (497,919 rows, Seconds)")
+                fig_rt.update_layout(showlegend=False)
+                st.plotly_chart(fig_rt, width="stretch")
+            with c2:
+                st.dataframe(full_comp, width="stretch", hide_index=True, height=330)
+        with t_samp:
+            c1, c2 = st.columns(2)
+            with c1:
+                fig_rt_s = px.bar(
+                    samp_comp, x="Algorithm", y="RuntimeSec", text="RuntimeSec",
+                    color="Algorithm", color_discrete_sequence=CHART_COLORS,
+                )
+                fig_rt_s.update_traces(texttemplate="%{text:.3f} s", textposition="outside")
+                style_plotly_fig(fig_rt_s, height=330, title="50,000-Row Sample Runtime (Seconds)")
+                fig_rt_s.update_layout(showlegend=False)
+                st.plotly_chart(fig_rt_s, width="stretch")
+            with c2:
+                st.dataframe(samp_comp, width="stretch", hide_index=True, height=330)
 
     with st.expander("Algorithm Principles, Advantages & Limitations"):
         st.markdown("""

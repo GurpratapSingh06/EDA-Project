@@ -37,7 +37,8 @@ def render() -> None:
     st.warning(
         "**Ethical & Methodological Notice:** Predictors exclude all post-arrest or target-derived fields (zero leakage). "
         "Class imbalance (~14.9% arrest rate) is handled via `class_weight='balanced'`. "
-        "This model is strictly for aggregate operational analysis, never individual predictive policing."
+        "This model predicts individual incident `ArrestFlag (0/1)` strictly to study historical operational clearance patterns, "
+        "and must never be used for individual predictive policing or automated enforcement."
     )
 
     # Conceptual vs Implemented Comparison

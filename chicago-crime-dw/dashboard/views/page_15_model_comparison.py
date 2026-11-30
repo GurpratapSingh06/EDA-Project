@@ -28,7 +28,7 @@ def render() -> None:
         metadata_items=[
             ("Regression Models", f"{len(reg_df)}"),
             ("Decision Tree Models", f"{len(dt_df)}"),
-            ("ARM Algorithms", f"{len(arm_df)}"),
+            ("ARM Algorithms", f"{arm_df['Algorithm'].nunique() if not arm_df.empty else 0}"),
         ],
     )
 
@@ -39,7 +39,8 @@ def render() -> None:
 
     best_reg = reg_df.iloc[0] if not reg_df.empty else None
     best_dt = dt_df.loc[dt_df["ROC_AUC"].idxmax()] if not dt_df.empty else None
-    fastest_arm = arm_df.loc[arm_df["RuntimeSec"].idxmin()] if not arm_df.empty else None
+    arm_full = arm_df[arm_df["DatasetRows"] == 497919] if not arm_df.empty else pd.DataFrame()
+    fastest_arm = arm_full.loc[arm_full["RuntimeSec"].idxmin()] if not arm_full.empty else None
 
     k1, k2, k3 = st.columns(3)
     with k1:
@@ -88,6 +89,12 @@ def render() -> None:
         with c_d2:
             st.dataframe(dt_df[["Model", "Implementation", "Accuracy", "Precision", "Recall", "F1_Score", "ROC_AUC"]], width="stretch", hide_index=True, height=360)
 
-    render_section_heading("3. Association Mining Algorithms Comparison")
+    render_section_heading("3. Association Mining Algorithms Comparison", "Separated by dataset scope so 497,919-row and 50,000-row runtimes are never mixed")
     if not arm_df.empty:
-        st.dataframe(arm_df, width="stretch", hide_index=True)
+        c_a1, c_a2 = st.columns(2)
+        with c_a1:
+            st.markdown("**Full Dataset (497,919 rows)**")
+            st.dataframe(arm_df[arm_df["DatasetRows"] == 497919], width="stretch", hide_index=True)
+        with c_a2:
+            st.markdown("**Matched Sample (50,000 rows)**")
+            st.dataframe(arm_df[arm_df["DatasetRows"] == 50000], width="stretch", hide_index=True)

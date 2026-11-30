@@ -1,5 +1,5 @@
 Model,Criterion,MaxDepth,Implementation,Accuracy,Precision,Recall,F1_Score,ROC_AUC,TN,FP,FN,TP,TrainTimeSec
-"CART (Gini, depth=5, Balanced)",gini,5,Implemented (scikit-learn CART),0.7718,0.3464,0.5559,0.4268,0.7392,53300,12443,5267,6594,3.388
-"CART (Gini, depth=8, Balanced)",gini,8,Implemented (scikit-learn CART),0.7824,0.3708,0.608,0.4606,0.804,53506,12237,4650,7211,2.809
-"Entropy Binary Split (depth=5, Balanced)",entropy,5,Library Binary Entropy (ID3/C4.5 Proxy),0.7718,0.3464,0.5559,0.4268,0.736,53300,12443,5267,6594,1.926
-"Entropy Binary Split (depth=8, Balanced)",entropy,8,Library Binary Entropy (ID3/C4.5 Proxy),0.7812,0.3674,0.5975,0.455,0.8035,53541,12202,4774,7087,3.384
+"CART (Gini, depth=5, Balanced)",gini,5,Implemented (scikit-learn CART),0.7718,0.3464,0.5559,0.4268,0.7392,53300,12443,5267,6594,2.82
+"CART (Gini, depth=8, Balanced)",gini,8,Implemented (scikit-learn CART),0.7824,0.3708,0.608,0.4606,0.804,53506,12237,4650,7211,3.632
+"Entropy Binary Split (depth=5, Balanced)",entropy,5,Library Binary Entropy (ID3/C4.5 Proxy),0.7718,0.3464,0.5559,0.4268,0.736,53300,12443,5267,6594,2.556
+"Entropy Binary Split (depth=8, Balanced)",entropy,8,Library Binary Entropy (ID3/C4.5 Proxy),0.7812,0.3674,0.5975,0.455,0.8035,53541,12202,4774,7087,3.836
