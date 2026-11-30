@@ -1,0 +1,9 @@
+{
+  "rows_loaded": 497919,
+  "arrests": 74379,
+  "domestic": 93093,
+  "night": 152810,
+  "ingestion_seconds": 11.64,
+  "throughput_rows_per_sec": 42776.5,
+  "disk_size_mb": 9.2
+}

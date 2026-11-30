@@ -3,9 +3,9 @@
 ## 1. Executive Architectural Overview
 
 This evaluation provides a rigorous technical comparison between three architectural paradigms for municipal crime incident data warehousing:
-1. **Centralized Batch Data Warehouse (PostgreSQL 16):** Fully implemented and empirically benchmarked on **497,919** records (January 2024 – December 2025). All metrics reflect **measured laboratory timings**.
-2. **Distributed Data Warehouse (Apache Spark + Citus/PostgreSQL):** Analytical design evaluation for multi-node horizontal scaling. Explicitly labelled as **analytical reasoning, not measured**, adhering to academic integrity standards.
-3. **Real-Time / Streaming Data Warehouse (Kafka + Spark Streaming + ClickHouse):** Analytical design evaluation for sub-second event ingestion and operational dispatch monitoring. Explicitly labelled as **analytical reasoning, not measured**.
+1. **Centralized Batch Data Warehouse (PostgreSQL 16):** Fully implemented and empirically benchmarked on **497,919** records (January 2024 – December 2025). All batch metrics reflect **measured laboratory timings**.
+2. **Distributed Data Warehouse (PostgreSQL + Citus 12.1):** Physically implemented in [`distributed/`](file:///d:/GitHub/EDA-Project/chicago-crime-dw/distributed/docker-compose.citus.yml) (1 Coordinator + 2 Worker nodes, `IncidentID` hash sharding, and Reference Dimension tables). Live execution requires Docker Desktop running; analytical comparison entries below remain transparently tagged as Measured vs. Estimated.
+3. **Real-Time / Streaming Data Warehouse (Kafka KRaft + PySpark Structured Streaming + ClickHouse):** Physically implemented in [`streaming/`](file:///d:/GitHub/EDA-Project/chicago-crime-dw/streaming/docker-compose.realtime.yml) with historical event replay (`kafka_producer.py`), 15-minute sliding-window watermarking (`spark_streaming_consumer.py`), and ClickHouse `ReplacingMergeTree`/`SummingMergeTree` tables (`streaming/clickhouse/init.sql`). Live execution requires Docker Desktop running.
 
 ---
 

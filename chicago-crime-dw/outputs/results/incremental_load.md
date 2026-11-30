@@ -3,8 +3,8 @@
 ## 1. Incremental Execution Scenario
 - **Held-Back Period:** December 1, 2025 to December 31, 2025
 - **Incremental Method:** Micro-batch delta ingestion through staging, dimension lookup, and fact append without rebuilding existing warehouse tables.
-- **Execution Timestamp:** 2026-11-15 10:26:55 UTC
-- **Total Incremental Duration:** **2.46 seconds**
+- **Execution Timestamp:** 2026-11-30 20:16:22 UTC
+- **Total Incremental Duration:** **9.57 seconds**
 
 ## 2. Warehouse State Reconciliation (Before vs. After)
 

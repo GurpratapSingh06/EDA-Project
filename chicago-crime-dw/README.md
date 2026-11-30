@@ -285,3 +285,51 @@ For Microsoft Power BI Desktop users, a ready-to-open developer project is locat
      - **Uncheck "Encrypt connections"** $\longrightarrow$ Click **OK** $\longrightarrow$ **Close**.
      - Click **Refresh** to import the certified mart view.
    - Refer to `docs/powerbi_build_guide.md` for full visual-by-visual canvas build instructions.
+
+
+---
+
+## 7. Three-Architecture Deployment & Reproduction Guide
+
+### 1. Install Dependencies
+```powershell
+python -m venv .venv --system-site-packages
+.\.venv\Scripts\python.exe -m pip install -r chicago-crime-dw/requirements.txt
+```
+
+### 2. Start Architecture A — Batch Data Warehouse (PostgreSQL 16)
+```powershell
+docker compose -f chicago-crime-dw/docker-compose.yml up -d
+.\.venv\Scripts\python.exe chicago-crime-dw/etl/load_initial.py
+.\.venv\Scripts\python.exe chicago-crime-dw/etl/load_incremental.py
+.\.venv\Scripts\python.exe chicago-crime-dw/etl/validate.py
+```
+
+### 3. Start Architecture B — Distributed Data Warehouse (Citus Coordinator + 2 Workers)
+```powershell
+docker compose -f chicago-crime-dw/distributed/docker-compose.citus.yml up -d
+.\.venv\Scripts\python.exe chicago-crime-dw/distributed/load_citus.py
+.\.venv\Scripts\python.exe chicago-crime-dw/distributed/verify_citus.py
+```
+
+### 4. Start Architecture C — Real-Time Data Warehouse (Kafka + Spark + ClickHouse)
+```powershell
+docker compose -f chicago-crime-dw/streaming/docker-compose.realtime.yml up -d
+# Start historical event replay (100 events/sec, 5000 events)
+.\.venv\Scripts\python.exe chicago-crime-dw/streaming/kafka_producer.py --speed 100 --limit 5000
+```
+
+### 5. Run Comparative Benchmarks
+```powershell
+.\.venv\Scripts\python.exe chicago-crime-dw/benchmarks/run_benchmarks.py --iterations 5
+```
+
+### 6. Launch 12-Page Enterprise Streamlit Dashboard
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run chicago-crime-dw/dashboard/app.py
+```
+
+### 7. Shut Down All Services
+```powershell
+.\chicago-crime-dw\scripts\manage_platform.ps1 -Target all-down
+```

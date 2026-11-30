@@ -1,0 +1,8 @@
+{
+  "status": "ACTIVE",
+  "last_batch_id": 3,
+  "last_batch_rows": 79,
+  "processing_time_ms": 381.55,
+  "ingestion_rate_eps": 207.05,
+  "updated_at": "2026-11-30T20:28:29Z"
+}

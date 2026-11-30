@@ -1,0 +1,545 @@
+{
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu_logical_cores": 12,
+    "ram_total_gb": 7.68,
+    "ram_available_gb": 0.28,
+    "timestamp_utc": "2026-11-30T20:35:09Z"
+  },
+  "methodology": {
+    "warmup_runs_per_query": 1,
+    "timed_iterations_per_query": 5,
+    "fairness_verified_rows": 497919
+  },
+  "architectures": {
+    "batch": {
+      "connected": true,
+      "status": "ONLINE",
+      "latency_ms": 119.43,
+      "error": null,
+      "details": {
+        "host": "localhost",
+        "port": 5432,
+        "database": "chicago_crime_dw",
+        "version": "PostgreSQL 16.15 on x86_64-pc-linux-musl",
+        "db_size_mb": 283.29,
+        "fact_rows": 497919
+      }
+    },
+    "citus": {
+      "connected": true,
+      "status": "ONLINE",
+      "latency_ms": 119.88,
+      "error": null,
+      "details": {
+        "host": "localhost",
+        "port": 5433,
+        "database": "chicago_crime_citus",
+        "version": "PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) on x86_64-pc-linux-gnu",
+        "db_size_mb": 14.66,
+        "citus_enabled": true,
+        "active_workers": 2,
+        "workers": [
+          {
+            "node": "citus_worker_2",
+            "port": 5432,
+            "active": true
+          },
+          {
+            "node": "citus_worker_1",
+            "port": 5432,
+            "active": true
+          }
+        ],
+        "fact_rows": 497919
+      }
+    },
+    "clickhouse": {
+      "connected": true,
+      "status": "ONLINE",
+      "latency_ms": 1179.93,
+      "error": null,
+      "details": {
+        "host": "localhost",
+        "port": 8123,
+        "database": "chicago_crime_rt",
+        "version": "24.3.18.7",
+        "raw_events": 1500,
+        "window_aggs": 21483
+      },
+      "historical_rows": 497919,
+      "historical_size_mb": 9.2
+    }
+  },
+  "ingestion_and_storage": {
+    "batch_pg": {
+      "rows": 497919,
+      "initial_load_s": 95.92,
+      "incremental_load_s": 9.57,
+      "db_size_mb": 283.29
+    },
+    "citus_distributed": {
+      "rows": 497919,
+      "bulk_load_s": 37.44,
+      "throughput_rps": 13299.1,
+      "db_size_mb": 14.66
+    },
+    "clickhouse_historical": {
+      "rows": 497919,
+      "bulk_load_s": 11.64,
+      "throughput_rps": 42776.5,
+      "db_size_mb": 9.2
+    }
+  },
+  "live_benchmarks": [
+    {
+      "architecture": "Batch DW (PostgreSQL 16)",
+      "query_id": "Q1",
+      "query_name": "Total Incidents by Year & Month",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 66.0,
+      "median_ms": 65.63,
+      "min_ms": 61.38,
+      "max_ms": 70.95,
+      "p95_ms": 70.08,
+      "rows_returned": 24,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Batch DW (PostgreSQL 16)",
+      "query_id": "Q2",
+      "query_name": "Crime Counts by District",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 97.52,
+      "median_ms": 91.62,
+      "min_ms": 76.82,
+      "max_ms": 142.88,
+      "p95_ms": 133.12,
+      "rows_returned": 24,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Batch DW (PostgreSQL 16)",
+      "query_id": "Q3",
+      "query_name": "Crime Category Distribution",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 75.49,
+      "median_ms": 73.38,
+      "min_ms": 65.9,
+      "max_ms": 85.58,
+      "p95_ms": 84.81,
+      "rows_returned": 5,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Batch DW (PostgreSQL 16)",
+      "query_id": "Q4",
+      "query_name": "Arrest Rates by Crime Type",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 76.17,
+      "median_ms": 73.81,
+      "min_ms": 67.55,
+      "max_ms": 88.48,
+      "p95_ms": 86.97,
+      "rows_returned": 31,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Batch DW (PostgreSQL 16)",
+      "query_id": "Q5",
+      "query_name": "Community Area Daily Aggregation",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 10.85,
+      "median_ms": 11.0,
+      "min_ms": 9.86,
+      "max_ms": 11.81,
+      "p95_ms": 11.7,
+      "rows_returned": 20,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Batch DW (PostgreSQL 16)",
+      "query_id": "Q6",
+      "query_name": "Hourly Crime Distribution",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 57.92,
+      "median_ms": 54.71,
+      "min_ms": 52.53,
+      "max_ms": 65.4,
+      "p95_ms": 64.82,
+      "rows_returned": 24,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Batch DW (PostgreSQL 16)",
+      "query_id": "Q7",
+      "query_name": "District-Level Temporal Aggregation",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 89.94,
+      "median_ms": 89.83,
+      "min_ms": 84.63,
+      "max_ms": 94.11,
+      "p95_ms": 93.65,
+      "rows_returned": 192,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Distributed DW (Citus + PostgreSQL)",
+      "query_id": "Q1",
+      "query_name": "Total Incidents by Year & Month",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 32.24,
+      "median_ms": 31.21,
+      "min_ms": 29.69,
+      "max_ms": 35.3,
+      "p95_ms": 35.01,
+      "rows_returned": 24,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Distributed DW (Citus + PostgreSQL)",
+      "query_id": "Q2",
+      "query_name": "Crime Counts by District",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 210.64,
+      "median_ms": 212.09,
+      "min_ms": 152.47,
+      "max_ms": 293.95,
+      "p95_ms": 283.26,
+      "rows_returned": 24,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Distributed DW (Citus + PostgreSQL)",
+      "query_id": "Q3",
+      "query_name": "Crime Category Distribution",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 165.57,
+      "median_ms": 166.88,
+      "min_ms": 116.19,
+      "max_ms": 230.94,
+      "p95_ms": 218.31,
+      "rows_returned": 5,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Distributed DW (Citus + PostgreSQL)",
+      "query_id": "Q4",
+      "query_name": "Arrest Rates by Crime Type",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 125.79,
+      "median_ms": 117.16,
+      "min_ms": 102.55,
+      "max_ms": 150.44,
+      "p95_ms": 148.83,
+      "rows_returned": 31,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Distributed DW (Citus + PostgreSQL)",
+      "query_id": "Q5",
+      "query_name": "Community Area Daily Aggregation",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 8.37,
+      "median_ms": 7.54,
+      "min_ms": 6.83,
+      "max_ms": 10.67,
+      "p95_ms": 10.47,
+      "rows_returned": 20,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Distributed DW (Citus + PostgreSQL)",
+      "query_id": "Q6",
+      "query_name": "Hourly Crime Distribution",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 89.66,
+      "median_ms": 91.3,
+      "min_ms": 80.57,
+      "max_ms": 94.37,
+      "p95_ms": 94.37,
+      "rows_returned": 24,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "Distributed DW (Citus + PostgreSQL)",
+      "query_id": "Q7",
+      "query_name": "District-Level Temporal Aggregation",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 198.87,
+      "median_ms": 177.01,
+      "min_ms": 167.15,
+      "max_ms": 300.19,
+      "p95_ms": 276.7,
+      "rows_returned": 192,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "ClickHouse Historical DW (497,919)",
+      "query_id": "Q1",
+      "query_name": "Total Incidents by Year & Month",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 60.65,
+      "median_ms": 65.17,
+      "min_ms": 33.1,
+      "max_ms": 78.17,
+      "p95_ms": 75.85,
+      "rows_returned": 24,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "ClickHouse Historical DW (497,919)",
+      "query_id": "Q2",
+      "query_name": "Crime Counts by District",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 65.61,
+      "median_ms": 66.49,
+      "min_ms": 58.68,
+      "max_ms": 70.08,
+      "p95_ms": 69.41,
+      "rows_returned": 24,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "ClickHouse Historical DW (497,919)",
+      "query_id": "Q3",
+      "query_name": "Crime Category Distribution",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 57.35,
+      "median_ms": 58.16,
+      "min_ms": 53.6,
+      "max_ms": 60.94,
+      "p95_ms": 60.48,
+      "rows_returned": 5,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "ClickHouse Historical DW (497,919)",
+      "query_id": "Q4",
+      "query_name": "Arrest Rates by Crime Type",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 67.88,
+      "median_ms": 71.16,
+      "min_ms": 57.18,
+      "max_ms": 72.99,
+      "p95_ms": 72.81,
+      "rows_returned": 31,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "ClickHouse Historical DW (497,919)",
+      "query_id": "Q5",
+      "query_name": "Community Area Daily Aggregation",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 86.73,
+      "median_ms": 56.92,
+      "min_ms": 9.81,
+      "max_ms": 296.52,
+      "p95_ms": 248.74,
+      "rows_returned": 20,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "ClickHouse Historical DW (497,919)",
+      "query_id": "Q6",
+      "query_name": "Hourly Crime Distribution",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 56.89,
+      "median_ms": 57.67,
+      "min_ms": 54.64,
+      "max_ms": 58.75,
+      "p95_ms": 58.55,
+      "rows_returned": 24,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    },
+    {
+      "architecture": "ClickHouse Historical DW (497,919)",
+      "query_id": "Q7",
+      "query_name": "District-Level Temporal Aggregation",
+      "status": "MEASURED",
+      "reason": null,
+      "iterations": 5,
+      "mean_ms": 69.5,
+      "median_ms": 73.99,
+      "min_ms": 37.27,
+      "max_ms": 87.05,
+      "p95_ms": 85.5,
+      "rows_returned": 192,
+      "dataset_rows": 497919,
+      "is_synthetic": false
+    }
+  ],
+  "streaming_benchmark": {
+    "kafka_status": "ONLINE",
+    "clickhouse_status": "ONLINE",
+    "producer": {
+      "status": "COMPLETED",
+      "replay_mode": "HISTORICAL_REPLAY",
+      "topic": "chicago-crimes-stream",
+      "target_rate_eps": 300.0,
+      "actual_rate_eps": 166.84,
+      "produced_count": 1500,
+      "errors": 0,
+      "elapsed_seconds": 8.99,
+      "last_event_ts": "2025-12-30T15:04:00.000Z",
+      "updated_at": "2026-11-30T20:28:26Z"
+    },
+    "spark": {
+      "status": "ACTIVE",
+      "last_batch_id": 3,
+      "last_batch_rows": 79,
+      "processing_time_ms": 381.55,
+      "ingestion_rate_eps": 207.05,
+      "updated_at": "2026-11-30T20:28:29Z"
+    },
+    "raw_events": 1500,
+    "window_15m_aggs": 21483,
+    "spark_microbatches": [
+      {
+        "batch_id": 3,
+        "batch_rows": 79,
+        "processing_time_ms": 381.55,
+        "ingestion_rate_eps": 207.05
+      },
+      {
+        "batch_id": 2,
+        "batch_rows": 841,
+        "processing_time_ms": 1898.1,
+        "ingestion_rate_eps": 443.07
+      },
+      {
+        "batch_id": 1,
+        "batch_rows": 580,
+        "processing_time_ms": 3990.71,
+        "ingestion_rate_eps": 145.34
+      }
+    ],
+    "streaming_query_latencies": [
+      {
+        "query_name": "Stream District Hourly Aggregation",
+        "mean_ms": 68.61,
+        "median_ms": 52.71,
+        "min_ms": 8.64,
+        "max_ms": 175.71,
+        "p95_ms": 151.37,
+        "rows_returned": 22
+      },
+      {
+        "query_name": "15-Min Sliding Window Query",
+        "mean_ms": 57.24,
+        "median_ms": 57.55,
+        "min_ms": 53.45,
+        "max_ms": 61.13,
+        "p95_ms": 60.53,
+        "rows_returned": 20
+      }
+    ]
+  },
+  "historical_batch_baseline": [
+    {
+      "QueryID": "Q1",
+      "QueryName": "District Incident and Arrest Rollup",
+      "Description": "Aggregates incident volume, arrests, and computes arrest rate across all 22 police districts.",
+      "PreIndexTimeMs": 274.77,
+      "PostIndexTimeMs": 289.49,
+      "SpeedupFactor": 0.95,
+      "LatencyReductionPct": -5.36
+    },
+    {
+      "QueryID": "Q2",
+      "QueryName": "Crime Category and TimeBand Multi-Dimensional Dice",
+      "Description": "Filters for Summer months (June\u2013August) and slices by Crime Category Group and operational TimeBand.",
+      "PreIndexTimeMs": 249.83,
+      "PostIndexTimeMs": 255.95,
+      "SpeedupFactor": 0.98,
+      "LatencyReductionPct": -2.45
+    },
+    {
+      "QueryID": "Q3",
+      "QueryName": "Monthly Temporal Trend and Domestic Violence Slice",
+      "Description": "Computes multi-year monthly crime trends, domestic violence rates, and night crime volume.",
+      "PreIndexTimeMs": 245.3,
+      "PostIndexTimeMs": 253.56,
+      "SpeedupFactor": 0.97,
+      "LatencyReductionPct": -3.37
+    },
+    {
+      "QueryID": "Q4",
+      "QueryName": "High-Crime Community Area Violent Crime Drill-Down",
+      "Description": "Filters for Violent Crime category in top urban community areas, drilling down to Beat and Primary Offense.",
+      "PreIndexTimeMs": 289.05,
+      "PostIndexTimeMs": 248.24,
+      "SpeedupFactor": 1.16,
+      "LatencyReductionPct": 14.12
+    },
+    {
+      "QueryID": "Q5",
+      "QueryName": "Hour of Day by Day of Week Activity Grid (Pivot)",
+      "Description": "Diurnal activity grid aggregating total reported incidents across all 168 hours of the weekly cycle.",
+      "PreIndexTimeMs": 284.1,
+      "PostIndexTimeMs": 281.76,
+      "SpeedupFactor": 1.01,
+      "LatencyReductionPct": 0.82
+    }
+  ]
+}

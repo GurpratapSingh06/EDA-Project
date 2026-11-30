@@ -1,0 +1,22 @@
+architecture,query_id,query_name,status,reason,iterations,mean_ms,median_ms,min_ms,max_ms,p95_ms,rows_returned,dataset_rows,is_synthetic
+Batch DW (PostgreSQL 16),Q1,Total Incidents by Year & Month,MEASURED,,5,66.0,65.63,61.38,70.95,70.08,24,497919,False
+Batch DW (PostgreSQL 16),Q2,Crime Counts by District,MEASURED,,5,97.52,91.62,76.82,142.88,133.12,24,497919,False
+Batch DW (PostgreSQL 16),Q3,Crime Category Distribution,MEASURED,,5,75.49,73.38,65.9,85.58,84.81,5,497919,False
+Batch DW (PostgreSQL 16),Q4,Arrest Rates by Crime Type,MEASURED,,5,76.17,73.81,67.55,88.48,86.97,31,497919,False
+Batch DW (PostgreSQL 16),Q5,Community Area Daily Aggregation,MEASURED,,5,10.85,11.0,9.86,11.81,11.7,20,497919,False
+Batch DW (PostgreSQL 16),Q6,Hourly Crime Distribution,MEASURED,,5,57.92,54.71,52.53,65.4,64.82,24,497919,False
+Batch DW (PostgreSQL 16),Q7,District-Level Temporal Aggregation,MEASURED,,5,89.94,89.83,84.63,94.11,93.65,192,497919,False
+Distributed DW (Citus + PostgreSQL),Q1,Total Incidents by Year & Month,MEASURED,,5,32.24,31.21,29.69,35.3,35.01,24,497919,False
+Distributed DW (Citus + PostgreSQL),Q2,Crime Counts by District,MEASURED,,5,210.64,212.09,152.47,293.95,283.26,24,497919,False
+Distributed DW (Citus + PostgreSQL),Q3,Crime Category Distribution,MEASURED,,5,165.57,166.88,116.19,230.94,218.31,5,497919,False
+Distributed DW (Citus + PostgreSQL),Q4,Arrest Rates by Crime Type,MEASURED,,5,125.79,117.16,102.55,150.44,148.83,31,497919,False
+Distributed DW (Citus + PostgreSQL),Q5,Community Area Daily Aggregation,MEASURED,,5,8.37,7.54,6.83,10.67,10.47,20,497919,False
+Distributed DW (Citus + PostgreSQL),Q6,Hourly Crime Distribution,MEASURED,,5,89.66,91.3,80.57,94.37,94.37,24,497919,False
+Distributed DW (Citus + PostgreSQL),Q7,District-Level Temporal Aggregation,MEASURED,,5,198.87,177.01,167.15,300.19,276.7,192,497919,False
+"ClickHouse Historical DW (497,919)",Q1,Total Incidents by Year & Month,MEASURED,,5,60.65,65.17,33.1,78.17,75.85,24,497919,False
+"ClickHouse Historical DW (497,919)",Q2,Crime Counts by District,MEASURED,,5,65.61,66.49,58.68,70.08,69.41,24,497919,False
+"ClickHouse Historical DW (497,919)",Q3,Crime Category Distribution,MEASURED,,5,57.35,58.16,53.6,60.94,60.48,5,497919,False
+"ClickHouse Historical DW (497,919)",Q4,Arrest Rates by Crime Type,MEASURED,,5,67.88,71.16,57.18,72.99,72.81,31,497919,False
+"ClickHouse Historical DW (497,919)",Q5,Community Area Daily Aggregation,MEASURED,,5,86.73,56.92,9.81,296.52,248.74,20,497919,False
+"ClickHouse Historical DW (497,919)",Q6,Hourly Crime Distribution,MEASURED,,5,56.89,57.67,54.64,58.75,58.55,24,497919,False
+"ClickHouse Historical DW (497,919)",Q7,District-Level Temporal Aggregation,MEASURED,,5,69.5,73.99,37.27,87.05,85.5,192,497919,False

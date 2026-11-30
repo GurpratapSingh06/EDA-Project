@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETED",
+  "replay_mode": "HISTORICAL_REPLAY",
+  "topic": "chicago-crimes-stream",
+  "target_rate_eps": 300.0,
+  "actual_rate_eps": 166.84,
+  "produced_count": 1500,
+  "errors": 0,
+  "elapsed_seconds": 8.99,
+  "last_event_ts": "2025-12-30T15:04:00.000Z",
+  "updated_at": "2026-11-30T20:28:26Z"
+}

@@ -1,0 +1,79 @@
+version: "3.8"
+
+services:
+  citus_coordinator:
+    image: citusdata/citus:12.1
+    container_name: chicago_citus_coordinator
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${CITUS_USER:-postgres}
+      POSTGRES_PASSWORD: ${CITUS_PASSWORD:-root}
+      POSTGRES_DB: ${CITUS_DB:-chicago_crime_citus}
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "${CITUS_PORT:-5433}:5432"
+    volumes:
+      - citus_coord_data:/var/lib/postgresql/data
+      - ./sql/01_citus_init.sql:/docker-entrypoint-initdb.d/01_citus_init.sql:ro
+    networks:
+      - citus_net
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CITUS_USER:-postgres} -d ${CITUS_DB:-chicago_crime_citus}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  citus_worker_1:
+    image: citusdata/citus:12.1
+    container_name: chicago_citus_worker_1
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${CITUS_USER:-postgres}
+      POSTGRES_PASSWORD: ${CITUS_PASSWORD:-root}
+      POSTGRES_DB: ${CITUS_DB:-chicago_crime_citus}
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - citus_worker1_data:/var/lib/postgresql/data
+      - ./sql/01_citus_init.sql:/docker-entrypoint-initdb.d/01_citus_init.sql:ro
+    networks:
+      - citus_net
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CITUS_USER:-postgres} -d ${CITUS_DB:-chicago_crime_citus}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  citus_worker_2:
+    image: citusdata/citus:12.1
+    container_name: chicago_citus_worker_2
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${CITUS_USER:-postgres}
+      POSTGRES_PASSWORD: ${CITUS_PASSWORD:-root}
+      POSTGRES_DB: ${CITUS_DB:-chicago_crime_citus}
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - citus_worker2_data:/var/lib/postgresql/data
+      - ./sql/01_citus_init.sql:/docker-entrypoint-initdb.d/01_citus_init.sql:ro
+    networks:
+      - citus_net
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CITUS_USER:-postgres} -d ${CITUS_DB:-chicago_crime_citus}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+volumes:
+  citus_coord_data:
+    driver: local
+  citus_worker1_data:
+    driver: local
+  citus_worker2_data:
+    driver: local
+
+networks:
+  citus_net:
+    driver: bridge

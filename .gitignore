@@ -5,3 +5,7 @@ __pycache__/
 *.tmp
 .env
 # Keep curated/raw data if desired, or track them
+.venv/
+venv/
+chicago-crime-dw/streaming/state/*.pid
+chicago-crime-dw/benchmarks/synthetic_data/
