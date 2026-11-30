@@ -31,7 +31,7 @@ def render(bench: dict) -> None:
 
     col_btn, col_info = st.columns([3, 9])
     with col_btn:
-        if st.button("Re-Run Live Benchmarks", type="primary", use_container_width=True):
+        if st.button("Re-Run Live Benchmarks", type="primary", width="stretch"):
             with st.spinner("Running 1 warm-up + 5 timed iterations across all online architectures..."):
                 bench = run_all_benchmarks(iterations=5)
                 st.cache_data.clear()
@@ -101,7 +101,7 @@ def render(bench: dict) -> None:
             )
             style_plotly_fig(fig_bar, height=370, title=f"Query Latency by Architecture ({metric_choice}, 497,919 rows)")
             fig_bar.update_layout(legend=dict(orientation="h", y=-0.18, x=0.5, xanchor="center", font_size=11))
-            st.plotly_chart(fig_bar, use_container_width=True)
+            st.plotly_chart(fig_bar, width="stretch")
         with c_chart2:
             arch_avg = filt.groupby("architecture", as_index=False).agg(
                 AvgMeanMs=("mean_ms", "mean"),
@@ -115,7 +115,7 @@ def render(bench: dict) -> None:
             fig_avg.update_traces(texttemplate="%{text:.2f} ms", textposition="outside")
             style_plotly_fig(fig_avg, height=370, title="Overall Mean Query Latency (Q1–Q7 Average)")
             fig_avg.update_yaxes(title="")
-            st.plotly_chart(fig_avg, use_container_width=True)
+            st.plotly_chart(fig_avg, width="stretch")
 
         # Ingestion & Storage Comparison
         c_s1, c_s2 = st.columns(2)
@@ -128,7 +128,7 @@ def render(bench: dict) -> None:
             fig_ing = px.bar(ing_df, x="Architecture", y="BulkLoadSeconds", text="BulkLoadSeconds", color_discrete_sequence=[PALETTE["teal"]])
             fig_ing.update_traces(texttemplate="%{text:.2f} s", textposition="outside")
             style_plotly_fig(fig_ing, height=320, title="Bulk Data Ingestion Time Comparison (Lower is Faster)")
-            st.plotly_chart(fig_ing, use_container_width=True)
+            st.plotly_chart(fig_ing, width="stretch")
         with c_s2:
             stor_df = pd.DataFrame([
                 {"Architecture": "Batch PG16 (Tables + 17 Indexes)", "SizeMB": b_ing.get("db_size_mb", 283.29)},
@@ -137,12 +137,12 @@ def render(bench: dict) -> None:
             fig_stor = px.bar(stor_df, x="Architecture", y="SizeMB", text="SizeMB", color_discrete_sequence=[PALETTE["amber"]])
             fig_stor.update_traces(texttemplate="%{text:.2f} MB", textposition="outside")
             style_plotly_fig(fig_stor, height=320, title="Storage Footprint: Row-Oriented PG vs. Columnar ClickHouse")
-            st.plotly_chart(fig_stor, use_container_width=True)
+            st.plotly_chart(fig_stor, width="stretch")
 
     # Full Historical Table + Download
     if not live_df.empty:
         with st.expander("Full Historical Analytical Benchmark Matrix (Q1–Q7, 497,919 Rows)", expanded=True):
-            st.dataframe(live_df, use_container_width=True, hide_index=True)
+            st.dataframe(live_df, width="stretch", hide_index=True)
             st.download_button(
                 "Download Fair Historical Benchmark Results (CSV)",
                 data=live_df.to_csv(index=False).encode("utf-8"),
@@ -173,4 +173,4 @@ def render(bench: dict) -> None:
 
     sq_list = sb.get("streaming_query_latencies", [])
     if sq_list:
-        st.dataframe(pd.DataFrame(sq_list), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(sq_list), width="stretch", hide_index=True)

@@ -60,7 +60,7 @@ def render(df: pd.DataFrame) -> None:
         )
         style_plotly_fig(fig_ca, height=400, title="Top 10 Chicago Community Area Hotspots")
         fig_ca.update_yaxes(autorange="reversed", title="")
-        st.plotly_chart(fig_ca, use_container_width=True)
+        st.plotly_chart(fig_ca, width="stretch")
 
     with c2:
         dist_df = (
@@ -78,7 +78,7 @@ def render(df: pd.DataFrame) -> None:
             labels={"district": "Police District", "ArrestRate": "Arrest Rate (%)"},
         )
         style_plotly_fig(fig_dist, height=400, title="Police District Volume & Arrest Clearance Rate")
-        st.plotly_chart(fig_dist, use_container_width=True)
+        st.plotly_chart(fig_dist, width="stretch")
 
     render_section_heading("Community Area × Crime Category Intensity Matrix")
     top15_areas = ca_agg.sort_values("Incidents", ascending=False).head(15)["communityarea"].tolist()
@@ -88,7 +88,7 @@ def render(df: pd.DataFrame) -> None:
     heat_df.index = ["Area " + str(int(i)) for i in heat_df.index]
     fig_hm = px.imshow(heat_df, color_continuous_scale="Blues", aspect="auto")
     style_plotly_fig(fig_hm, height=420, title="Top 15 Community Areas × Crime Category Group")
-    st.plotly_chart(fig_hm, use_container_width=True)
+    st.plotly_chart(fig_hm, width="stretch")
 
     # Real coordinate scatter map if coordinates exist
     if {"latitude", "longitude", "hasvalidcoordinates"}.issubset(df.columns):
@@ -112,5 +112,5 @@ def render(df: pd.DataFrame) -> None:
                 height=470,
             )
             fig_map.update_layout(margin=dict(l=0, r=0, t=30, b=0), paper_bgcolor="rgba(0,0,0,0)")
-            st.plotly_chart(fig_map, use_container_width=True)
+            st.plotly_chart(fig_map, width="stretch")
             st.caption(f"Displaying deterministic 12,000-point sample from {len(valid_geo):,} valid coordinate records.")

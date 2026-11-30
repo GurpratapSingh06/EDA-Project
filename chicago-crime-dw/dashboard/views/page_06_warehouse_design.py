@@ -33,7 +33,7 @@ def render() -> None:
         with c1:
             erd_path = ERD_DIR / "constellation_schema_erd.png"
             if erd_path.exists():
-                st.image(str(erd_path), use_container_width=True, caption="Implemented Fact Constellation ERD")
+                st.image(str(erd_path), width="stretch", caption="Implemented Fact Constellation ERD")
         with c2:
             st.markdown(
                 f"""<div class="cci-card">
@@ -54,12 +54,12 @@ def render() -> None:
     with tab_star:
         erd_path = ERD_DIR / "star_schema_erd.png"
         if erd_path.exists():
-            st.image(str(erd_path), use_container_width=True, caption="Star Schema Conceptual ERD")
+            st.image(str(erd_path), width="stretch", caption="Star Schema Conceptual ERD")
 
     with tab_snow:
         erd_path = ERD_DIR / "snowflake_schema_erd.png"
         if erd_path.exists():
-            st.image(str(erd_path), use_container_width=True, caption="Normalized Snowflake Schema Conceptual ERD")
+            st.image(str(erd_path), width="stretch", caption="Normalized Snowflake Schema Conceptual ERD")
 
     render_section_heading("Schema Comparison Matrix", "Why Fact Constellation was selected for the Chicago Crime Data Warehouse")
     comp_df = pd.DataFrame([
@@ -88,4 +88,4 @@ def render() -> None:
             "Fact Constellation (Selected)": "Optimal via mart.PublicSafetyAnalyticsMart view",
         },
     ])
-    st.dataframe(comp_df, use_container_width=True, hide_index=True)
+    st.dataframe(comp_df, width="stretch", hide_index=True)

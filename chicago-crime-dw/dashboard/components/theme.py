@@ -41,7 +41,11 @@ def inject_global_css() -> None:
     st.markdown(
         f"""
         <style>
-        /* Main canvas and typography */
+        /* Top Header & Canvas */
+        header[data-testid="stHeader"] {{
+            background-color: rgba(7, 13, 26, 0.92) !important;
+            border-bottom: 1px solid {PALETTE["border"]};
+        }}
         .stApp {{
             background-color: {PALETTE["bg_canvas"]};
             color: {PALETTE["text_primary"]};
@@ -50,15 +54,24 @@ def inject_global_css() -> None:
         section[data-testid="stSidebar"] {{
             background-color: {PALETTE["bg_sidebar"]};
             border-right: 1px solid {PALETTE["border"]};
+            min-width: 265px;
         }}
         section[data-testid="stSidebar"] .block-container {{
-            padding-top: 0.9rem;
-            padding-bottom: 1rem;
+            padding: 0.75rem 0.85rem 1.2rem 0.85rem;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
+            gap: 0.25rem;
         }}
         .block-container {{
-            padding-top: 1.15rem;
-            padding-bottom: 2rem;
+            padding: 3.4rem 2rem 2.5rem 2rem !important;
             max-width: 1440px;
+        }}
+        code {{
+            background-color: {PALETTE["bg_elevated"]} !important;
+            color: {PALETTE["cyan"]} !important;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 11.5px;
         }}
         h1, h2, h3, h4 {{
             color: {PALETTE["text_primary"]};
@@ -70,15 +83,20 @@ def inject_global_css() -> None:
 
         /* Compact Sidebar Navigation Buttons */
         section[data-testid="stSidebar"] div[data-testid="stButton"] > button {{
-            justify-content: flex-start;
-            text-align: left;
-            padding: 0.34rem 0.65rem;
+            justify-content: flex-start !important;
+            text-align: left !important;
+            padding: 0.28rem 0.65rem !important;
+            min-height: 1.95rem !important;
             font-size: 12.5px;
             font-weight: 500;
             border-radius: 7px;
-            margin-bottom: 1px;
+            margin-bottom: 0px;
             border: 1px solid transparent;
             transition: background-color 0.15s ease, border-color 0.15s ease;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stButton"] > button div[data-testid="stMarkdownContainer"] {{
+            width: 100%;
+            text-align: left !important;
         }}
         section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="secondary"] {{
             background-color: transparent;
@@ -94,6 +112,11 @@ def inject_global_css() -> None:
             border: 1px solid {PALETTE["border_strong"]};
             color: {PALETTE["text_primary"]};
             font-weight: 600;
+        }}
+        div[data-testid="stMain"] div[data-testid="stButton"] > button[kind="primary"] p,
+        div[data-testid="stMain"] div[data-testid="stButton"] > button[kind="primary"] span {{
+            color: #070D1A !important;
+            font-weight: 700 !important;
         }}
 
         /* Hero Banner */
@@ -155,10 +178,11 @@ def inject_global_css() -> None:
             border: 1px solid {PALETTE["border"]};
             border-radius: 10px;
             padding: 13px 15px;
-            height: 104px;
+            min-height: 108px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            margin-bottom: 6px;
         }}
         .cci-kpi-label {{
             font-size: 10.5px;
@@ -347,7 +371,8 @@ def style_plotly_fig(fig: go.Figure, height: int = 355, title: Optional[str] = N
     layout_kwargs = dict(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, Segoe UI, sans-serif", size=11.5, color=PALETTE["text_secondary"]),
+        font=dict(family="Inter, Segoe UI, sans-serif", size=11.5, color="#CBD5E1"),
+        legend=dict(font=dict(color="#CBD5E1", size=11)),
         height=height,
         margin=dict(l=46, r=20, t=44 if title_text else 20, b=40),
         hoverlabel=dict(bgcolor="#0A1324", bordercolor=PALETTE["cyan"], font_color="#F8FAFC"),

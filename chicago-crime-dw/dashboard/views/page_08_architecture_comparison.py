@@ -148,4 +148,4 @@ def render(health: dict, bench: dict) -> None:
             "Real-Time & Columnar DW (ClickHouse)": "[Qualitative] Live dispatch alerts & high-compression OLAP",
         },
     ])
-    st.dataframe(matrix, use_container_width=True, hide_index=True)
+    st.dataframe(matrix, width="stretch", hide_index=True)

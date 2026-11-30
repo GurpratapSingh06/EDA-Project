@@ -51,9 +51,9 @@ def render() -> None:
                 fig_miss.update_traces(texttemplate="%{text:.2f}%", textposition="outside")
                 style_plotly_fig(fig_miss, height=340, title="Columns with Missing Values (Pre-Curation)")
                 fig_miss.update_yaxes(autorange="reversed", title="")
-                st.plotly_chart(fig_miss, use_container_width=True)
+                st.plotly_chart(fig_miss, width="stretch")
         with c2:
-            st.dataframe(prof_df if not prof_df.empty else miss_df, use_container_width=True, height=340, hide_index=True)
+            st.dataframe(prof_df if not prof_df.empty else miss_df, width="stretch", height=340, hide_index=True)
     else:
         st.info("Run `python etl/profile_data.py` to generate missing_profile.csv.")
 
@@ -65,7 +65,7 @@ def render() -> None:
         {"Stage": "4. Incremental Delta Load", "Window": "Dec 2025 Held-Back", "Rows": "+17,609", "Duration": "2.46 s", "Strategy": "Non-destructive append (+233 new DimLocation)"},
         {"Stage": "5. Post-Load Validation", "Window": "Full Warehouse", "Rows": "497,919", "Duration": "< 1.5 s", "Strategy": "0 orphan FKs, exact measure match"},
     ])
-    st.dataframe(etl_timeline, use_container_width=True, hide_index=True)
+    st.dataframe(etl_timeline, width="stretch", hide_index=True)
 
     c_l, c_r = st.columns(2)
     with c_l:

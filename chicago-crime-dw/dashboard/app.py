@@ -22,7 +22,7 @@ from dashboard.components.theme import (
     inject_global_css,
     status_pill_html,
 )
-from dashboard.pages import (
+from dashboard.views import (
     page_01_overview,
     page_02_crime_patterns,
     page_03_geographic,
@@ -71,8 +71,11 @@ NAV_GROUPS = [
     ]),
 ]
 
+VALID_PAGES = {k for _, items in NAV_GROUPS for k, _ in items}
+
 if "active_page" not in st.session_state:
-    st.session_state["active_page"] = "overview"
+    qp = st.query_params.get("page", "overview")
+    st.session_state["active_page"] = qp if qp in VALID_PAGES else "overview"
 
 # Load data and live health probes
 df_all, data_source = load_incident_data()
@@ -107,9 +110,10 @@ with st.sidebar:
                 page_label,
                 key=f"nav_{page_key}",
                 type="primary" if is_active else "secondary",
-                use_container_width=True,
+                width="stretch",
             ):
                 st.session_state["active_page"] = page_key
+                st.query_params["page"] = page_key
                 st.rerun()
 
     st.markdown("---")

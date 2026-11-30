@@ -82,7 +82,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
             color_discrete_sequence=[PALETTE["accent_blue"]],
         )
         style_plotly_fig(fig, height=340, title="Roll-Up Output: Monthly → Quarterly → Annual Hierarchy")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     elif op.startswith("2."):
         st.info("**Drill-Down** navigates from coarse summaries (Month) into granular sub-dimensions (Day → Hour) to inspect micro-patterns.")
@@ -107,7 +107,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
             mode = "In-Memory Curated Drill-Down"
         fig = px.line(res_df, x="hour" if "hour" in res_df else "Hour", y="IncidentVolume" if "IncidentVolume" in res_df else "incidentvolume", markers=True, color_discrete_sequence=[PALETTE["teal"]])
         style_plotly_fig(fig, height=340, title=f"Drill-Down: Hourly Volume in {sel_yr}-{sel_mo:02d}")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     elif op.startswith("3."):
         st.info("**Slice** fixes a single dimension value (e.g., Police District) to examine a 2D cross-section of the OLAP cube.")
@@ -141,7 +141,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
         )
         style_plotly_fig(fig, height=360, title=f"District {sel_dist} Slice: Top Offenses")
         fig.update_yaxes(autorange="reversed", title="")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     elif op.startswith("4."):
         st.info("**Dice** extracts a sub-cube by constraining multiple dimensions simultaneously (Districts × TimeBands × Categories).")
@@ -182,7 +182,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
             barmode="group",
         )
         style_plotly_fig(fig, height=360, title="Multi-Dimensional Dice Sub-Cube")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     elif op.startswith("5."):
         st.info("**Pivot** rotates dimensional axes into a 2D cross-tabulation matrix (Hour of Day × Day of Week).")
@@ -210,7 +210,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
             mode = "In-Memory Curated Pivot"
         fig = px.imshow(piv, color_continuous_scale="YlOrRd", aspect="auto")
         style_plotly_fig(fig, height=380, title="OLAP Pivot Matrix (Hour × Day of Week)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     else:
         st.info("**GROUPING SETS / CUBE** computes multiple aggregation grains in a single query pass.")
@@ -235,4 +235,4 @@ def render(df: pd.DataFrame, health: dict) -> None:
 
     with st.expander(f"Technical SQL & Result Table ({mode})"):
         st.code(sql.strip(), language="sql")
-        st.dataframe(res_df, use_container_width=True)
+        st.dataframe(res_df, width="stretch")

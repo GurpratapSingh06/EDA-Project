@@ -71,7 +71,7 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         style_plotly_fig(fig_m, height=350, title="Monthly Crime Incident Trend (2024–2025)")
         fig_m.update_xaxes(title="Month")
         fig_m.update_yaxes(title="Total Incidents")
-        st.plotly_chart(fig_m, use_container_width=True)
+        st.plotly_chart(fig_m, width="stretch")
 
     with c2:
         cat_df = df["crimecategorygroup"].value_counts().reset_index()
@@ -83,7 +83,7 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         fig_cat.update_traces(textposition="inside", textinfo="percent")
         style_plotly_fig(fig_cat, height=350, title="Crime Category Distribution")
         fig_cat.update_layout(legend=dict(orientation="h", y=-0.12, x=0.5, xanchor="center", font_size=11))
-        st.plotly_chart(fig_cat, use_container_width=True)
+        st.plotly_chart(fig_cat, width="stretch")
 
     # Row 2: Two-column charts (Hourly Bar Chart + District Horizontal Bar Chart)
     r2_c1, r2_c2 = st.columns(2)
@@ -96,7 +96,7 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         style_plotly_fig(fig_hr, height=340, title="Hourly Crime Incident Distribution (24-Hour Cycle)")
         fig_hr.update_layout(coloraxis_showscale=False)
         fig_hr.update_xaxes(title="Hour of Day (0–23)", dtick=2)
-        st.plotly_chart(fig_hr, use_container_width=True)
+        st.plotly_chart(fig_hr, width="stretch")
 
     with r2_c2:
         dist_df = (
@@ -113,7 +113,7 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         )
         style_plotly_fig(fig_dist, height=340, title="Top 12 Police Districts by Incident Volume")
         fig_dist.update_yaxes(autorange="reversed", title="")
-        st.plotly_chart(fig_dist, use_container_width=True)
+        st.plotly_chart(fig_dist, width="stretch")
 
     # Row 3: Top 5 Community Areas + Executive Insights
     r3_c1, r3_c2 = st.columns([5, 7])
@@ -133,7 +133,7 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         )
         style_plotly_fig(fig_ca, height=280, title="Top 5 Chicago Community Areas")
         fig_ca.update_yaxes(autorange="reversed", title="")
-        st.plotly_chart(fig_ca, use_container_width=True)
+        st.plotly_chart(fig_ca, width="stretch")
 
     with r3_c2:
         render_section_heading("Executive Intelligence Brief", "Key empirical observations across 497,919 verified incidents")

@@ -1,0 +1,15 @@
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showSidebarNavigation = false
+
+[theme]
+base = "dark"
+backgroundColor = "#070D1A"
+secondaryBackgroundColor = "#0A1324"
+textColor = "#F8FAFC"
+primaryColor = "#22D3EE"

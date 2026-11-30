@@ -63,14 +63,14 @@ def render(health: dict) -> None:
         limit = st.number_input("Batch Limit (records)", min_value=100, max_value=50000, value=2000, step=500)
     with c_ctrl3:
         st.write("")
-        if st.button("Start Historical Replay", type="primary", use_container_width=True, disabled=not k_on):
+        if st.button("Start Historical Replay", type="primary", width="stretch", disabled=not k_on):
             res = start_replay(speed_eps=float(speed), limit=int(limit))
             st.toast(res["message"])
             time.sleep(0.5)
             st.rerun()
     with c_ctrl4:
         st.write("")
-        if st.button("Stop Replay", use_container_width=True, disabled=not replay_state["producer_running"]):
+        if st.button("Stop Replay", width="stretch", disabled=not replay_state["producer_running"]):
             res = stop_replay()
             st.toast(res["message"])
             time.sleep(0.5)
@@ -113,7 +113,7 @@ def render(health: dict) -> None:
             df_d = pd.DataFrame(dist_res.result_rows, columns=["District", "Incidents", "Arrests"])
             fig_d = px.bar(df_d, x="District", y="Incidents", color_discrete_sequence=[PALETTE["accent_blue"]])
             style_plotly_fig(fig_d, height=340, title="Live District Activity (ClickHouse)")
-            st.plotly_chart(fig_d, use_container_width=True)
+            st.plotly_chart(fig_d, width="stretch")
         else:
             st.info("ClickHouse connected, waiting for streamed events in crime_district_hourly_agg.")
 
@@ -127,7 +127,7 @@ def render(health: dict) -> None:
             df_w = pd.DataFrame(win_res.result_rows, columns=["WindowStart", "Incidents"]).sort_values("WindowStart")
             fig_w = px.line(df_w, x="WindowStart", y="Incidents", markers=True, color_discrete_sequence=[PALETTE["teal"]])
             style_plotly_fig(fig_w, height=340, title="15-Minute Sliding-Window Trend (Spark → ClickHouse)")
-            st.plotly_chart(fig_w, use_container_width=True)
+            st.plotly_chart(fig_w, width="stretch")
         else:
             st.info("Waiting for Spark 15-minute sliding-window micro-batches.")
 
@@ -140,6 +140,6 @@ def render(health: dict) -> None:
     if recent.result_rows:
         st.dataframe(
             pd.DataFrame(recent.result_rows, columns=["IncidentID", "CaseNumber", "EventTime", "District", "PrimaryType", "LocationGroup", "Arrest"]),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )

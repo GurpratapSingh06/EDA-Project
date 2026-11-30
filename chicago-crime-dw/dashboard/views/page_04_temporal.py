@@ -51,7 +51,7 @@ def render(df: pd.DataFrame) -> None:
         color_continuous_scale="YlOrRd",
     )
     style_plotly_fig(fig_hm, height=400, title="24 × 7 Day-of-Week × Hour Incident Concentration Heatmap")
-    st.plotly_chart(fig_hm, use_container_width=True)
+    st.plotly_chart(fig_hm, width="stretch")
 
     c1, c2 = st.columns(2)
     with c1:
@@ -63,7 +63,7 @@ def render(df: pd.DataFrame) -> None:
         )
         style_plotly_fig(fig_wk, height=350, title="Weekday vs. Weekend Diurnal Curve")
         fig_wk.update_xaxes(title="Hour of Day")
-        st.plotly_chart(fig_wk, use_container_width=True)
+        st.plotly_chart(fig_wk, width="stretch")
 
     with c2:
         dow = (
@@ -75,7 +75,7 @@ def render(df: pd.DataFrame) -> None:
         fig_dow = px.bar(dow, x="dayname", y="Incidents", color_discrete_sequence=[PALETTE["teal"]])
         style_plotly_fig(fig_dow, height=350, title="Day-of-Week Total Incident Volume")
         fig_dow.update_xaxes(title="")
-        st.plotly_chart(fig_dow, use_container_width=True)
+        st.plotly_chart(fig_dow, width="stretch")
 
     # Monthly Seasonal Trend
     m_df = (
@@ -91,4 +91,4 @@ def render(df: pd.DataFrame) -> None:
     )
     style_plotly_fig(fig_season, height=340, title="Seasonal Monthly Comparison (2024 vs. 2025)")
     fig_season.update_xaxes(dtick=1, title="Month (1 = Jan, 12 = Dec)")
-    st.plotly_chart(fig_season, use_container_width=True)
+    st.plotly_chart(fig_season, width="stretch")

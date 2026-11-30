@@ -35,7 +35,7 @@ def render(df: pd.DataFrame) -> None:
         )
         style_plotly_fig(fig_top, height=440, title="Top 15 Primary Crime Types")
         fig_top.update_yaxes(autorange="reversed", title="")
-        st.plotly_chart(fig_top, use_container_width=True)
+        st.plotly_chart(fig_top, width="stretch")
 
     with c2:
         pt_rates = (
@@ -53,7 +53,7 @@ def render(df: pd.DataFrame) -> None:
         )
         fig_sc.update_traces(textposition="top center", textfont_size=9)
         style_plotly_fig(fig_sc, height=440, title="Volume vs. Arrest Clearance Matrix (Top 20 Offenses)")
-        st.plotly_chart(fig_sc, use_container_width=True)
+        st.plotly_chart(fig_sc, width="stretch")
 
     r2_c1, r2_c2 = st.columns([6, 6])
     with r2_c1:
@@ -71,7 +71,7 @@ def render(df: pd.DataFrame) -> None:
         fig_cb.update_traces(texttemplate="%{text:.1f}% arr", textposition="outside")
         style_plotly_fig(fig_cb, height=370, title="Crime Category Breakdown & Clearance Rate")
         fig_cb.update_xaxes(title="")
-        st.plotly_chart(fig_cb, use_container_width=True)
+        st.plotly_chart(fig_cb, width="stretch")
 
     with r2_c2:
         loc_df = (
@@ -86,7 +86,7 @@ def render(df: pd.DataFrame) -> None:
         )
         style_plotly_fig(fig_loc, height=370, title="Crime Distribution by Environmental Location Group")
         fig_loc.update_yaxes(autorange="reversed", title="")
-        st.plotly_chart(fig_loc, use_container_width=True)
+        st.plotly_chart(fig_loc, width="stretch")
 
     render_section_heading("Arrest & Domestic Outcome Breakdown")
     r3_c1, r3_c2 = st.columns(2)
@@ -99,7 +99,7 @@ def render(df: pd.DataFrame) -> None:
         )
         style_plotly_fig(fig_arr, height=340, title="Arrest vs. Non-Arrest by Category")
         fig_arr.update_xaxes(title="")
-        st.plotly_chart(fig_arr, use_container_width=True)
+        st.plotly_chart(fig_arr, width="stretch")
 
     with r3_c2:
         dom_df = df.groupby(["crimecategorygroup", "domesticflag"]).size().reset_index(name="Incidents")
@@ -110,4 +110,4 @@ def render(df: pd.DataFrame) -> None:
         )
         style_plotly_fig(fig_dom, height=340, title="Domestic vs. Non-Domestic by Category")
         fig_dom.update_xaxes(title="")
-        st.plotly_chart(fig_dom, use_container_width=True)
+        st.plotly_chart(fig_dom, width="stretch")
