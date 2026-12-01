@@ -35,20 +35,12 @@ def render() -> None:
         ],
     )
 
-    # B. Small methodology note + collapsed expander for ethical & algorithmic details
-    st.markdown(
-        f"""
-        <div class="cci-card" style="background-color:{PALETTE['bg_elevated']};border-left:3px solid {PALETTE['terracotta']};padding:11px 15px;">
-            <b>Methodology:</b> Predicts individual incident <code>ArrestFlag (0/1)</code> using <code>class_weight='balanced'</code>
-            and training-only one-hot encoding with zero post-arrest leakage.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    with st.expander("Ethical Limitation & Algorithmic Scope", expanded=False):
+    # B. Collapsed expander for methodology, ethical limitation & algorithmic scope
+    with st.expander("Methodology, Ethical Limitation & Algorithmic Scope", expanded=False):
         st.markdown("""
-        - **Ethical Limitation:** This classifier predicts individual incident `ArrestFlag (0/1)` strictly to study historical operational clearance patterns and must **never** be used for individual predictive policing or automated enforcement.
-        - **Implemented vs. Conceptual Distinction:** `CART (Gini)` is fully implemented via `scikit-learn` `DecisionTreeClassifier`. The `Entropy Binary Split` rows use `criterion='entropy'` as a binary-split proxy and are **not** full multi-way ID3 or Gain-Ratio C4.5 implementations.
+        - **Training Protocol:** Predicts individual incident `ArrestFlag (0/1)` using `class_weight='balanced'` and training-only one-hot encoding with zero post-arrest leakage.
+        - **Ethical Limitation:** Intended strictly for studying historical operational clearance patterns; must **never** be used for individual predictive policing or automated enforcement.
+        - **Implemented vs. Conceptual Distinction:** `CART (Gini)` is fully implemented via `scikit-learn` `DecisionTreeClassifier`. `Entropy Binary Split` rows use `criterion='entropy'` as a binary-split proxy and are **not** full multi-way ID3 or Gain-Ratio C4.5 implementations.
         """)
 
     if not comp_df.empty:

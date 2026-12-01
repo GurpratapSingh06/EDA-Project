@@ -96,7 +96,6 @@ def render(df: pd.DataFrame) -> None:
             "Note: 24 distinct CPD district codes include 22 standard patrol districts plus special/administrative units D61 (649 rows) and D31 (34 rows)."
         )
 
-    render_section_heading("Community Area × Crime Category Intensity Matrix")
     top15_areas = ca_agg.sort_values("Incidents", ascending=False).head(15)["communityarea"].tolist()
     heat_df = valid_ca_df[valid_ca_df["communityarea"].isin(top15_areas)].pivot_table(
         index="communityarea", columns="crimecategorygroup", values="incidentcount", aggfunc="sum", fill_value=0

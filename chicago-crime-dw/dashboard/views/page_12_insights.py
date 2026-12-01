@@ -35,11 +35,6 @@ def render(bench: dict) -> None:
     render_page_header(
         "Empirical Insights, Policy Recommendations & Architecture Selection",
         "Ten verified public safety findings and an evidence-backed final warehouse architecture recommendation",
-        metadata_items=[
-            ("Findings", "10 Empirical Analyses"),
-            ("Current Project Winner", "Batch DW (PostgreSQL 16)"),
-            ("Columnar / Stream Winner", "ClickHouse + Kafka/Spark"),
-        ],
     )
 
     tab_geo, tab_temp, tab_cat, tab_arr, tab_pred = st.tabs([

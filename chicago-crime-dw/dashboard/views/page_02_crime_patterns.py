@@ -98,7 +98,6 @@ def render(df: pd.DataFrame) -> None:
         fig_loc.update_yaxes(autorange="reversed", title="")
         st.plotly_chart(fig_loc, width="stretch")
 
-    render_section_heading("Arrest & Domestic Outcome Breakdown")
     r3_c1, r3_c2 = st.columns(2)
     with r3_c1:
         arr_df = df.groupby(["crimecategorygroup", "arrestflag"]).size().reset_index(name="Incidents")

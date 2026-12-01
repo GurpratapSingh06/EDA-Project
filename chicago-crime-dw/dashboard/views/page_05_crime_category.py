@@ -94,8 +94,6 @@ def render(df: pd.DataFrame) -> None:
         fig_arr.update_layout(coloraxis_showscale=False)
         st.plotly_chart(fig_arr, width="stretch")
 
-    # Category-specific monthly trends
-    render_section_heading("Category-Specific Monthly Trends (2024–2025)", "Comparing seasonal volatility across major crime categories")
     monthly_cat = (
         df.groupby(["year", "month", "crimecategorygroup"])
         .agg(Incidents=("incidentcount", "sum"))

@@ -55,7 +55,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
     id_col = "IncidentID" if use_live_citus else "IncidentKey"
 
     if op.startswith("1."):
-        st.info("**Roll-Up** climbs a concept hierarchy (Month → Quarter → Year → Grand Total) to summarize metrics at coarser granularity.")
+        op_caption = "Roll-Up climbs the date hierarchy (Month → Quarter → Year → Grand Total)."
         sql = f"""
         SELECT d.Year, d.Quarter, d.Month,
                COUNT(f.{id_col}) AS TotalIncidents,
@@ -87,7 +87,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
         st.plotly_chart(fig, width="stretch")
 
     elif op.startswith("2."):
-        st.info("**Drill-Down** navigates from coarse summaries (Month) into granular sub-dimensions (Day → Hour) to inspect micro-patterns.")
+        op_caption = "Drill-Down navigates from Month into granular Day → Hour patterns."
         sel_yr = st.selectbox("Year", [2024, 2025], index=0)
         sel_mo = st.slider("Month", 1, 12, 7)
         sql = f"""
@@ -112,7 +112,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
         st.plotly_chart(fig, width="stretch")
 
     elif op.startswith("3."):
-        st.info("**Slice** fixes a single dimension value (e.g., Police District) to examine a 2D cross-section of the OLAP cube.")
+        op_caption = "Slice fixes a single Police District to inspect a 2D cross-section of the cube."
         dists = sorted(df["district"].astype(str).unique().tolist())
         sel_dist = st.selectbox("Select Police District", dists, index=dists.index("011") if "011" in dists else 0)
         sql = f"""
@@ -146,7 +146,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
         st.plotly_chart(fig, width="stretch")
 
     elif op.startswith("4."):
-        st.info("**Dice** extracts a sub-cube by constraining multiple dimensions simultaneously (Districts × TimeBands × Categories).")
+        op_caption = "Dice extracts a sub-cube across selected Districts × TimeBands × Categories."
         sel_dists = st.multiselect("Districts", ["001", "007", "011", "015", "018"], default=["007", "011", "015"])
         sel_tbs = st.multiselect("TimeBands", ["Morning", "Afternoon", "Evening", "Night"], default=["Evening", "Night"])
         if not sel_dists:
@@ -188,7 +188,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
         st.plotly_chart(fig, width="stretch")
 
     elif op.startswith("5."):
-        st.info("**Pivot** rotates dimensional axes into a 2D cross-tabulation matrix (Hour of Day × Day of Week).")
+        op_caption = "Pivot rotates Hour of Day × Day of Week into a 2D cross-tabulation matrix."
         sql = f"""
         SELECT t.Hour,
                COUNT(f.{id_col}) FILTER (WHERE d.DayOfWeek = 1) AS Mon,
@@ -216,7 +216,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
         st.plotly_chart(fig, width="stretch")
 
     else:
-        st.info("**GROUPING SETS / CUBE** computes multiple aggregation grains in a single query pass.")
+        op_caption = "GROUPING SETS / CUBE computes multiple aggregation grains in a single query pass."
         sql = f"""
         SELECT d.Year, l.District, c.CrimeCategoryGroup,
                COUNT(f.{id_col}) AS IncidentCount, SUM(f.ArrestCount) AS ArrestCount
@@ -236,6 +236,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
             res_df = pd.concat([g1, g2], ignore_index=True)
             mode = "In-Memory Curated Multi-Grain Aggregation"
 
+    st.caption(op_caption)
     with st.expander(f"Technical SQL & Result Table ({mode})"):
         st.code(sql.strip(), language="sql")
         st.dataframe(res_df, width="stretch")

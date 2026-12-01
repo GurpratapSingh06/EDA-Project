@@ -35,7 +35,6 @@ def render() -> None:
         render_kpi_card("Exact Duplicates", "0", "51 shared Case Numbers retained", PALETTE["slate"])
 
     st.write("")
-    render_section_heading("Pre-Cleaning Missing Value Profile", "Measured by etl/profile_data.py across 21 raw columns")
     miss_df = load_output_table("tables/missing_profile.csv")
     prof_df = load_output_table("tables/raw_profiling_summary.csv")
     if not miss_df.empty:
@@ -57,7 +56,7 @@ def render() -> None:
     else:
         st.info("Run `python etl/profile_data.py` to generate missing_profile.csv.")
 
-    render_section_heading("ETL Execution Timeline & Load Reconciliation", "Initial bulk load vs. December 2025 incremental delta micro-batch")
+    render_section_heading("ETL Execution Timeline & Load Reconciliation")
     etl_timeline = pd.DataFrame([
         {"Stage": "1. Socrata Extraction", "Window": "Jan 2024–Dec 2025", "Rows": "497,919", "Duration": "86.44 s", "Strategy": "Multi-threaded SoQL API"},
         {"Stage": "2. Curation & Features", "Window": "Full Dataset", "Rows": "497,919", "Duration": "~18.0 s", "Strategy": "Sentinel -1 imputation, +13 derived features"},
@@ -67,20 +66,8 @@ def render() -> None:
     ])
     st.dataframe(etl_timeline, width="stretch", hide_index=True)
 
-    c_l, c_r = st.columns(2)
-    with c_l:
-        st.markdown(
-            f"""<div class="cci-card"><b>Unknown Dimension Member (-1) Strategy</b><br>
-            Rather than deleting 4,904 rows missing GPS coordinates, 2,424 missing Location Descriptions, 16 missing Community Areas, or 1 missing Ward,
-            all dimensions include an explicit sentinel member <code>Key = -1</code>. This preserves 100% of reported incident counts and arrest totals.</div>""",
-            unsafe_allow_html=True,
-        )
-    with c_r:
-        st.markdown(
-            f"""<div class="cci-card"><b>Measure Reconciliation Verification</b><br>
-            • Total Incidents: <b>497,919</b> (Raw = Curated = Fact)<br>
-            • Total Arrests: <b>74,379</b> (Exact Match)<br>
-            • Total Domestic: <b>93,093</b> (Exact Match)<br>
-            • Constellation Area-Day Match: <b>497,243</b> valid-area incidents</div>""",
-            unsafe_allow_html=True,
-        )
+    with st.expander("Sentinel (-1) Strategy & Measure Reconciliation Details", expanded=False):
+        st.markdown("""
+        - **Unknown Dimension Member (-1):** Rather than dropping 4,904 rows missing GPS coordinates, 2,424 missing Location Descriptions, 16 missing Community Areas, or 1 missing Ward, all dimensions include `Key = -1` to preserve 100% of reported counts.
+        - **Exact Measure Reconciliation:** Total Incidents = **497,919** (Raw = Curated = Fact), Total Arrests = **74,379**, Total Domestic = **93,093**, Constellation Area-Day = **497,243** valid-area incidents.
+        """)

@@ -24,11 +24,6 @@ def render(health: dict) -> None:
         "Real-time streaming telemetry over Apache Kafka, PySpark Structured Streaming, and ClickHouse",
         badge_text="HISTORICAL REPLAY SIMULATION (NOT LIVE CPD FEED)",
         badge_kind="warn",
-        metadata_items=[
-            ("Kafka Topic", "chicago-crimes-stream"),
-            ("Spark Window", "15-min Sliding (1-min Slide)"),
-            ("ClickHouse", health["clickhouse"]["status"]),
-        ],
     )
 
     k_on = health["kafka"]["connected"]
@@ -55,7 +50,6 @@ def render(health: dict) -> None:
     )
 
     # Replay Controls
-    render_section_heading("Historical Event Replay Controls", "Controls invoke streaming/kafka_producer.py directly via subprocess")
     c_ctrl1, c_ctrl2, c_ctrl3, c_ctrl4 = st.columns([3, 3, 3, 3])
     with c_ctrl1:
         speed = st.number_input("Replay Speed (events/sec, 0=max)", min_value=0, max_value=5000, value=100, step=50)

@@ -26,11 +26,6 @@ def render(health: dict, bench: dict) -> None:
     render_page_header(
         "Three Data Warehouse Architectures Comparison",
         "Physical implementation status, architectural pipelines, and fair 497,919-row evaluation",
-        metadata_items=[
-            ("Batch PG16", health["batch"]["status"]),
-            ("Citus Distributed", health["citus"]["status"]),
-            ("ClickHouse Real-Time", health["clickhouse"]["status"]),
-        ],
     )
 
     b = health["batch"]

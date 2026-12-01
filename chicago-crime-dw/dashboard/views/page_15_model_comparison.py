@@ -33,16 +33,6 @@ def render() -> None:
         ],
     )
 
-    st.markdown(
-        f"""
-        <div class="cci-card" style="background-color:{PALETTE['bg_elevated']};border-left:3px solid {PALETTE['forest']};padding:11px 15px;">
-            <b>Methodological Rigor:</b> Regression (RMSE / R²), Classification (ROC-AUC / Recall), and Association Mining (Support / Confidence / Lift / Runtime)
-            solve fundamentally different tasks and are evaluated strictly on their own primary metrics — never merged into a single score.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
     best_reg = reg_df.iloc[0] if not reg_df.empty else None
     best_dt = dt_df.loc[dt_df["ROC_AUC"].idxmax()] if not dt_df.empty else None
     arm_full = arm_df[arm_df["DatasetRows"] == 497919] if not arm_df.empty else pd.DataFrame()
@@ -70,6 +60,7 @@ def render() -> None:
             f"Runtime: {fastest_arm['RuntimeSec']:.3f}s" if fastest_arm is not None else "",
             PALETTE["amber"],
         )
+    st.caption("Tasks are evaluated strictly on their own domain metrics (RMSE/R², ROC-AUC/Recall, Support/Confidence/Lift/Runtime) and never merged into one score.")
 
     st.write("")
     render_section_heading("1. Regression Models Comparison (AreaDailyIncidentCount)", f"Same chronological test split ({reg_meta.get('test_rows', 0):,} rows)")

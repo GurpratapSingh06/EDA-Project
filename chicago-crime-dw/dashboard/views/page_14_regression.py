@@ -47,21 +47,15 @@ def render() -> None:
 
     st.write("")
     if not reg_df.empty:
-        render_section_heading("10-Model Evaluation Matrix", "All models trained and evaluated on the identical chronological train/test split")
-        st.markdown(
-            f"""
-            <div class="cci-card" style="background-color:{PALETTE['bg_elevated']};border-left:3px solid {PALETTE['forest']};padding:11px 15px;">
-                <b>Stability Note:</b> Polynomial Regression (Degree=2, Ridge) has the lowest test RMSE (<b>3.419</b>, R²=<b>0.7834</b>),
-                but its gain over linear Ridge Regression (RMSE=<b>3.425</b>, R²=<b>0.7826</b>) is marginal (~0.2%) and is not consistently
-                established across earlier chronological folds (Spring/Summer 2025).
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        render_section_heading("10-Model Evaluation Matrix", "Chronological train/test split across all 10 models")
         st.dataframe(
             reg_df.round({"MAE": 3, "MSE": 3, "RMSE": 3, "R2": 4, "TrainTimeSec": 3}),
             width="stretch",
             hide_index=True,
+        )
+        st.caption(
+            "Polynomial Regression (Degree=2, Ridge) achieves the lowest test RMSE (3.419, R²=0.7834), "
+            "but its margin over linear Ridge (3.425, R²=0.7826) is ~0.2% and is not consistently established across earlier chronological folds."
         )
 
         c1, c2 = st.columns(2)
