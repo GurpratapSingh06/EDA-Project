@@ -33,9 +33,14 @@ def render() -> None:
         ],
     )
 
-    st.info(
-        "**Methodological Rigor:** Regression (RMSE/R²), Classification (ROC-AUC/Recall), and Association Mining (Support/Confidence/Lift/Runtime) "
-        "solve fundamentally different tasks and are evaluated separately on their own primary metrics — never merged into a single misleading score."
+    st.markdown(
+        f"""
+        <div class="cci-card" style="background-color:{PALETTE['bg_elevated']};border-left:3px solid {PALETTE['forest']};padding:11px 15px;">
+            <b>Methodological Rigor:</b> Regression (RMSE / R²), Classification (ROC-AUC / Recall), and Association Mining (Support / Confidence / Lift / Runtime)
+            solve fundamentally different tasks and are evaluated strictly on their own primary metrics — never merged into a single score.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     best_reg = reg_df.iloc[0] if not reg_df.empty else None
@@ -97,5 +102,5 @@ def render() -> None:
             st.markdown("**Full Dataset (497,919 rows)**")
             st.dataframe(arm_df[arm_df["DatasetRows"] == 497919], width="stretch", hide_index=True)
         with c_a2:
-            st.markdown("**Matched Sample (50,000 rows)**")
+            st.markdown("**Matched Sample (50,000 rows — ECLAT evaluated on 50K sample)**")
             st.dataframe(arm_df[arm_df["DatasetRows"] == 50000], width="stretch", hide_index=True)

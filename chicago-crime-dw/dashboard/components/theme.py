@@ -116,7 +116,17 @@ def inject_global_css() -> None:
             padding: 0.75rem 0.85rem 1.2rem 0.85rem;
         }}
         section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
-            gap: 0.16rem;
+            gap: 0.35rem !important;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stElementContainer"] {{
+            margin: 0 !important;
+            padding: 0 !important;
+            height: auto !important;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] {{
+            margin: 0 !important;
+            padding: 0 !important;
+            height: auto !important;
         }}
         section[data-testid="stSidebar"] p,
         section[data-testid="stSidebar"] span,
@@ -127,23 +137,40 @@ def inject_global_css() -> None:
             border-color: {PALETTE["border_sidebar"]};
             margin: 0.55rem 0;
         }}
+        .cci-nav-group {{
+            display: block;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #8E998D;
+            letter-spacing: 0.09em;
+            padding: 6px 4px 2px 4px;
+            margin: 0;
+            line-height: 1.4;
+        }}
 
         /* Sidebar Navigation Buttons */
         section[data-testid="stSidebar"] div[data-testid="stButton"] > button {{
+            display: flex !important;
+            align-items: center !important;
             justify-content: flex-start !important;
             text-align: left !important;
-            padding: 0.25rem 0.62rem !important;
-            min-height: 1.86rem !important;
+            padding: 0.34rem 0.65rem !important;
+            min-height: 2.05rem !important;
+            height: auto !important;
+            box-sizing: border-box !important;
             font-size: 12.2px;
             font-weight: 500;
             border-radius: 5px;
-            margin-bottom: 0px;
+            margin: 0 !important;
             border: 1px solid transparent;
             transition: background-color 0.14s ease, border-color 0.14s ease;
         }}
-        section[data-testid="stSidebar"] div[data-testid="stButton"] > button div[data-testid="stMarkdownContainer"] {{
+        section[data-testid="stSidebar"] div[data-testid="stButton"] > button div[data-testid="stMarkdownContainer"],
+        section[data-testid="stSidebar"] div[data-testid="stButton"] > button p {{
             width: 100%;
             text-align: left !important;
+            margin: 0 !important;
+            line-height: 1.25 !important;
         }}
         section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="secondary"] {{
             background-color: transparent;
@@ -211,9 +238,8 @@ def inject_global_css() -> None:
             border-color: {PALETTE["forest"]} !important;
             color: #FFFFFF !important;
         }}
-        div[data-testid="stMain"] button[kind="primary"] p,
-        div[data-testid="stMain"] button[data-testid="stBaseButton-primary"] p,
-        div[data-testid="stMain"] button[data-testid="stBaseButton-primary"] span {{
+        div[data-testid="stMain"] button[kind="primary"] *,
+        div[data-testid="stMain"] button[data-testid="stBaseButton-primary"] * {{
             color: #FFFFFF !important;
             font-weight: 600 !important;
         }}
@@ -521,7 +547,7 @@ def style_plotly_fig(fig: go.Figure, height: int = 355, title: Optional[str] = N
         font=dict(family="Inter, Segoe UI, sans-serif", size=11.5, color=PALETTE["text_primary"]),
         legend=dict(font=dict(color=PALETTE["text_secondary"], size=11), bgcolor="rgba(0,0,0,0)"),
         height=height,
-        margin=dict(l=54, r=32, t=46 if title_text else 22, b=46),
+        margin=dict(l=56, r=36, t=48 if title_text else 22, b=48),
         hoverlabel=dict(
             bgcolor=PALETTE["bg_sidebar"],
             bordercolor=PALETTE["terracotta"],
@@ -530,27 +556,29 @@ def style_plotly_fig(fig: go.Figure, height: int = 355, title: Optional[str] = N
         xaxis=dict(
             gridcolor=PALETTE["bg_elevated"],
             zerolinecolor=PALETTE["border_strong"],
-            tickfont=dict(color=PALETTE["text_secondary"]),
-            title_font=dict(color=PALETTE["text_secondary"]),
+            tickfont=dict(color=PALETTE["text_secondary"], size=11),
+            title_font=dict(color=PALETTE["text_primary"], size=12),
             showline=True,
             linecolor=PALETTE["border"],
+            automargin=True,
         ),
         yaxis=dict(
             gridcolor=PALETTE["bg_elevated"],
             zerolinecolor=PALETTE["border_strong"],
-            tickfont=dict(color=PALETTE["text_secondary"]),
-            title_font=dict(color=PALETTE["text_secondary"]),
+            tickfont=dict(color=PALETTE["text_secondary"], size=11),
+            title_font=dict(color=PALETTE["text_primary"], size=12),
             showline=False,
+            automargin=True,
         ),
         coloraxis_colorbar=dict(
             tickfont=dict(color=PALETTE["text_secondary"], size=10.5),
-            title_font=dict(color=PALETTE["text_secondary"], size=11),
+            title_font=dict(color=PALETTE["text_primary"], size=11),
         ),
     )
     if title_text:
         layout_kwargs["title"] = dict(
             text=title_text,
-            font=dict(size=13.5, color=PALETTE["text_primary"], weight=600),
+            font=dict(size=14, color=PALETTE["text_primary"], weight=600),
             x=0.01,
             y=0.96,
         )

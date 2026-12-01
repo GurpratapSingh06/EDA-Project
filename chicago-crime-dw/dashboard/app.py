@@ -114,7 +114,7 @@ with st.sidebar:
 
     for group_name, items in NAV_GROUPS:
         st.markdown(
-            f"<div style='font-size:9.5px;font-weight:700;color:#8E998D;letter-spacing:0.09em;margin:12px 0 3px 4px;'>{group_name}</div>",
+            f"<div class='cci-nav-group'>{group_name}</div>",
             unsafe_allow_html=True,
         )
         for page_key, page_label in items:

@@ -53,7 +53,7 @@ def render(bench: dict) -> None:
     with tab_geo:
         st.markdown(
             """
-            <div class="cci-card"><b>Finding 3 — Spatial Concentration in Community Areas:</b> Top 5 areas (led by Area 25 Austin: <b>30,123</b> incidents; Area 8 Near North: <b>24,191</b>; Loop: <b>20,937</b>) generate <b>22.02%</b> of citywide crime. <i>Recommendation:</i> Tailor co-responder violence interruption in Austin vs. retail security in the Loop.</div>
+            <div class="cci-card"><b>Finding 3 — Spatial Concentration in Community Areas:</b> Top 5 areas (led by Area 25 Austin: <b>24,776</b> incidents; Area 8 Near North Side: <b>22,620</b>; Area 28 Near West Side: <b>21,312</b>) generate <b>20.74%</b> of citywide crime. <i>Recommendation:</i> Tailor co-responder violence interruption in Austin vs. commercial security in Near North/Loop.</div>
             <div class="cci-card"><b>Finding 6 — Street & Outdoor Dominance:</b> Street/Outdoor premises host <b>44.91%</b> (223,612) of incidents, followed by Residential (<b>30.58%</b>) and Commercial (<b>14.88%</b>). <i>Recommendation:</i> Apply CPTED LED lighting and arterial camera coverage.</div>
             <div class="cci-card"><b>Finding 9 — Downtown Transit Clustering:</b> CTA transit crimes (<b>16,842</b> incidents, 3.38%) cluster (>62%) in Districts 001 and 018 along Red/Blue lines. <i>Recommendation:</i> Deploy uniformed transit patrols at key transfer stations.</div>
             """,

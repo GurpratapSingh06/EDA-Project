@@ -19,8 +19,7 @@ def render() -> None:
         "Data Quality Audit & ETL Observability",
         "End-to-end lineage from City of Chicago Socrata API (ijzp-q8t2) through curation, staging, and warehouse reconciliation",
         metadata_items=[
-            ("Row Reconciliation", "497,919 / 497,919 (100%)"),
-            ("Rows Dropped", "0 (Sentinel -1 Strategy)"),
+            ("Source API", "Socrata ijzp-q8t2"),
             ("Derived Features", "+13 Engineered Columns"),
         ],
     )
@@ -51,6 +50,7 @@ def render() -> None:
                 fig_miss.update_traces(texttemplate="%{text:.2f}%", textposition="outside")
                 style_plotly_fig(fig_miss, height=340, title="Columns with Missing Values (Pre-Curation)")
                 fig_miss.update_yaxes(autorange="reversed", title="")
+                fig_miss.update_xaxes(range=[0, float(missing_only["MissingCount"].max()) * 1.18])
                 st.plotly_chart(fig_miss, width="stretch")
         with c2:
             st.dataframe(prof_df if not prof_df.empty else miss_df, width="stretch", height=340, hide_index=True)

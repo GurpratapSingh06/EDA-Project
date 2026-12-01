@@ -20,15 +20,16 @@ from dashboard.components.theme import (
 def render(df: pd.DataFrame) -> None:
     render_page_header(
         "Geographic Hotspots & Spatial Concentration",
-        "Police district rankings, Chicago community area hotspots, and verified coordinate density mapping",
+        "Police district rankings, Chicago community area hotspots, and category intensity matrix",
         metadata_items=[
-            ("Police Districts", f"{df['district'].nunique()}"),
+            ("Distinct District Codes", f"{df['district'].nunique()}"),
             ("Community Areas", f"{df[df['communityarea'] > 0]['communityarea'].nunique()}"),
-            ("Valid GPS Records", f"{int((df.get('hasvalidcoordinates', 0) == 1).sum()):,}" if "hasvalidcoordinates" in df else "Verified"),
         ],
     )
 
     unknown_ca = int((df["communityarea"] <= 0).sum())
+    sentinel_ca = int((df["communityarea"] == -1).sum())
+    zero_ca = int((df["communityarea"] == 0).sum())
     valid_ca_df = df[df["communityarea"] > 0]
 
     ca_agg = (
@@ -53,7 +54,12 @@ def render(df: pd.DataFrame) -> None:
         share_top5 = top10_ca.head(5)["Incidents"].sum() / max(len(df), 1) * 100
         render_kpi_card("Top 5 Areas Share", f"{share_top5:.2f}%", "Concentration across 77 areas", PALETTE["amber"])
     with k3:
-        render_kpi_card("Unknown / Unmapped Area (-1)", f"{unknown_ca:,}", "Preserved via sentinel key (-1)", PALETTE["slate"])
+        render_kpi_card(
+            "Unmapped / Sentinel Area (≤ 0)",
+            f"{unknown_ca:,}",
+            f"{sentinel_ca:,} sentinel (-1) + {zero_ca:,} raw code 0",
+            PALETTE["slate"],
+        )
 
     st.write("")
     c1, c2 = st.columns([6, 6])
@@ -61,6 +67,7 @@ def render(df: pd.DataFrame) -> None:
         fig_ca = px.bar(
             top10_ca, x="Incidents", y="Area", orientation="h",
             color="ArrestRate", color_continuous_scale=SCALE_HEAT,
+            labels={"ArrestRate": "Arrest Rate (%)"},
         )
         style_plotly_fig(fig_ca, height=400, title="Top 10 Chicago Community Area Hotspots")
         fig_ca.update_yaxes(autorange="reversed", title="")
@@ -73,16 +80,21 @@ def render(df: pd.DataFrame) -> None:
             .reset_index()
         )
         dist_df["ArrestRate"] = (dist_df["Arrests"] / dist_df["Incidents"] * 100).round(2)
-        dist_df["district"] = dist_df["district"].astype(str)
+        dist_df["DistrictCode"] = "D" + dist_df["district"].astype(str).str.zfill(2)
         dist_df = dist_df.sort_values("Incidents", ascending=False)
 
         fig_dist = px.bar(
-            dist_df, x="district", y="Incidents", color="ArrestRate",
+            dist_df, x="DistrictCode", y="Incidents", color="ArrestRate",
             color_continuous_scale=SCALE_TERRACOTTA,
-            labels={"district": "Police District", "ArrestRate": "Arrest Rate (%)"},
+            hover_data={"district": True, "Incidents": ":,", "ArrestRate": ":.2f", "DistrictCode": False},
+            labels={"DistrictCode": "Police District (Sorted by Volume)", "ArrestRate": "Arrest Rate (%)"},
         )
         style_plotly_fig(fig_dist, height=400, title="Police District Volume & Arrest Clearance Rate")
+        fig_dist.update_xaxes(type="category", tickangle=-45)
         st.plotly_chart(fig_dist, width="stretch")
+        st.caption(
+            "Note: 24 distinct CPD district codes include 22 standard patrol districts plus special/administrative units D61 (649 rows) and D31 (34 rows)."
+        )
 
     render_section_heading("Community Area × Crime Category Intensity Matrix")
     top15_areas = ca_agg.sort_values("Incidents", ascending=False).head(15)["communityarea"].tolist()

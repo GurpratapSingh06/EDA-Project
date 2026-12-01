@@ -22,7 +22,7 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         "Citywide incident volume, clearance performance, and temporal-spatial distribution (Jan 2024 – Dec 2025)",
         metadata_items=[
             ("Filtered Incidents", f"{len(df):,}"),
-            ("Reporting Period", "2024–2025"),
+            ("Data Source", "PostgreSQL Batch DW" if "PostgreSQL" in data_source else "Curated CSV"),
         ],
     )
 
@@ -66,7 +66,13 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         )
         fig_m.update_traces(line=dict(width=2.4), marker=dict(size=5.5))
         style_plotly_fig(fig_m, height=350, title="Monthly Crime Incident Trend (2024–2025)")
-        fig_m.update_xaxes(title="Month")
+        fig_m.update_xaxes(
+            title="Month",
+            type="category",
+            tickmode="array",
+            tickvals=monthly["YearMonth"].iloc[::3].tolist() + ([monthly["YearMonth"].iloc[-1]] if len(monthly) > 1 else []),
+            tickangle=-25,
+        )
         fig_m.update_yaxes(title="Total Incidents")
         st.plotly_chart(fig_m, width="stretch")
 

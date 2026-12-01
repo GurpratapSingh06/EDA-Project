@@ -77,6 +77,7 @@ def render(df: pd.DataFrame) -> None:
         fig_vol.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
         style_plotly_fig(fig_vol, height=350, title="Incident Volume & Share by Crime Category")
         fig_vol.update_yaxes(autorange="reversed", title="")
+        fig_vol.update_xaxes(range=[0, float(cat_agg["Incidents"].max()) * 1.16])
         fig_vol.update_layout(showlegend=False)
         st.plotly_chart(fig_vol, width="stretch")
 
@@ -89,6 +90,7 @@ def render(df: pd.DataFrame) -> None:
         fig_arr.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
         style_plotly_fig(fig_arr, height=350, title="Arrest Clearance Rate (%) by Crime Category")
         fig_arr.update_yaxes(autorange="reversed", title="")
+        fig_arr.update_xaxes(range=[0, 114], title="Arrest Rate (%)")
         fig_arr.update_layout(coloraxis_showscale=False)
         st.plotly_chart(fig_arr, width="stretch")
 

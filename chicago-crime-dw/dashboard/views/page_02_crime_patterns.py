@@ -48,18 +48,20 @@ def render(df: pd.DataFrame) -> None:
         pt_rates["ArrestRate"] = (pt_rates["Arrests"] / pt_rates["Incidents"] * 100).round(2)
         top20 = pt_rates.sort_values("Incidents", ascending=False).head(20).copy()
         label_set = {
-            "THEFT", "BATTERY", "CRIMINAL DAMAGE", "ASSAULT",
-            "MOTOR VEHICLE THEFT", "NARCOTICS", "WEAPONS VIOLATION", "OTHER OFFENSE",
+            "THEFT", "BATTERY", "NARCOTICS", "WEAPONS VIOLATION", "OTHER OFFENSE",
         }
         top20["Label"] = top20["primarytype"].where(top20["primarytype"].isin(label_set), "")
         fig_sc = px.scatter(
             top20, x="Incidents", y="ArrestRate", size="Domestic",
-            color="ArrestRate", hover_name="primarytype", text="Label",
+            color="ArrestRate", hover_name="primarytype",
+            hover_data={"Incidents": ":,", "ArrestRate": ":.2f", "Domestic": ":,", "Label": False},
+            text="Label",
             color_continuous_scale=SCALE_TERRACOTTA,
             labels={"Incidents": "Incident Volume", "ArrestRate": "Arrest Rate (%)"},
         )
-        fig_sc.update_traces(textposition="top center", textfont_size=9)
+        fig_sc.update_traces(textposition="top center", textfont_size=9.5)
         style_plotly_fig(fig_sc, height=440, title="Volume vs. Arrest Clearance Matrix (Top 20 Offenses)")
+        fig_sc.update_yaxes(range=[-5, 108])
         st.plotly_chart(fig_sc, width="stretch")
 
     r2_c1, r2_c2 = st.columns([6, 6])

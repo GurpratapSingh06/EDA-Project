@@ -36,15 +36,21 @@ def render() -> None:
 
     st.markdown(
         f"""
-        <div class="cci-card">
-            <b>Transaction Representation & Methodological Guardrail:</b><br>
-            Individual crime incidents are not retail market baskets. We model two complementary transaction formulations:<br>
-            1. <b>Operational Context Baskets (497,919 incidents):</b> Each incident is encoded as a 7-item operational profile <code>[PrimaryType, LocationGroup, DistrictRegion, TimeBand, DayPeriod, DomesticStatus, ArrestStatus]</code>.<br>
-            2. <b>Spatiotemporal Co-Occurrence Baskets ({meta.get('spatiotemporal_baskets', 0):,} baskets):</b> Incidents grouped by <code>(District × Date × TimeBand)</code> to measure which crime categories co-occur in the same patrol window.
+        <div class="cci-card" style="background-color:{PALETTE['bg_elevated']};border-left:3px solid {PALETTE['forest']};">
+            <b>Metrics Guide:</b> <b>Support</b> = P(A ∪ B) measures pattern frequency across transactions;
+            <b>Confidence</b> = P(B | A) measures conditional rule reliability;
+            <b>Lift</b> = Confidence / P(B) measures association strength above random independence (&gt;1.0 indicates positive co-occurrence).
         </div>
         """,
         unsafe_allow_html=True,
     )
+
+    with st.expander("Transaction Formulations & Methodological Guardrail", expanded=False):
+        st.markdown(f"""
+        Individual crime incidents are not retail market baskets. We model two complementary formulations:
+        1. **Operational Context Baskets (497,919 incidents):** 7-item operational profile `[PrimaryType, LocationGroup, DistrictRegion, TimeBand, DayPeriod, DomesticStatus, ArrestStatus]`.
+        2. **Spatiotemporal Co-Occurrence Baskets ({meta.get('spatiotemporal_baskets', 0):,} baskets):** Incidents grouped by `(District × Date × TimeBand)` to measure which crime categories co-occur in the same patrol window.
+        """)
 
     # Algorithm Comparison Section
     render_section_heading(

@@ -120,7 +120,7 @@ def render(bench: dict) -> None:
             )
             fig_avg.update_traces(texttemplate="%{text:.2f} ms", textposition="outside")
             style_plotly_fig(fig_avg, height=370, title="Overall Mean Query Latency (Lower is Faster, Q1–Q7)")
-            fig_avg.update_xaxes(title="Mean Latency (ms)", range=[0, float(arch_avg["AvgMeanMs"].max()) * 1.26])
+            fig_avg.update_xaxes(title="Mean Latency (ms)", range=[0, float(arch_avg["AvgMeanMs"].max()) * 1.32])
             fig_avg.update_yaxes(autorange="reversed", title="")
             fig_avg.update_layout(showlegend=False)
             st.plotly_chart(fig_avg, width="stretch")
@@ -136,7 +136,7 @@ def render(bench: dict) -> None:
             fig_ing = px.bar(ing_df, x="Architecture", y="BulkLoadSeconds", text="BulkLoadSeconds", color="Architecture", color_discrete_sequence=[PALETTE["forest"], PALETTE["terracotta"], PALETTE["amber"]])
             fig_ing.update_traces(texttemplate="%{text:.2f} s", textposition="outside")
             style_plotly_fig(fig_ing, height=320, title="Bulk Data Ingestion Time (Lower is Faster)")
-            fig_ing.update_yaxes(title="Elapsed Time (s)")
+            fig_ing.update_yaxes(title="Elapsed Time (s)", range=[0, float(ing_df["BulkLoadSeconds"].max()) * 1.18])
             fig_ing.update_layout(showlegend=False)
             st.plotly_chart(fig_ing, width="stretch")
         with c_s2:
@@ -147,7 +147,7 @@ def render(bench: dict) -> None:
             fig_stor = px.bar(stor_df, x="Architecture", y="SizeMB", text="SizeMB", color="Architecture", color_discrete_sequence=[PALETTE["forest"], PALETTE["amber"]])
             fig_stor.update_traces(texttemplate="%{text:.2f} MB", textposition="outside")
             style_plotly_fig(fig_stor, height=320, title="Storage Footprint: Row-Oriented PG vs. Columnar ClickHouse (Lower is Smaller)")
-            fig_stor.update_yaxes(title="Disk Size (MB)")
+            fig_stor.update_yaxes(title="Disk Size (MB)", range=[0, float(stor_df["SizeMB"].max()) * 1.18])
             fig_stor.update_layout(showlegend=False)
             st.plotly_chart(fig_stor, width="stretch")
 

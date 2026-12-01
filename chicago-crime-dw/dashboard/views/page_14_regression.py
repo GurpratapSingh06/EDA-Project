@@ -48,7 +48,21 @@ def render() -> None:
     st.write("")
     if not reg_df.empty:
         render_section_heading("10-Model Evaluation Matrix", "All models trained and evaluated on the identical chronological train/test split")
-        st.dataframe(reg_df, width="stretch", hide_index=True)
+        st.markdown(
+            f"""
+            <div class="cci-card" style="background-color:{PALETTE['bg_elevated']};border-left:3px solid {PALETTE['forest']};padding:11px 15px;">
+                <b>Stability Note:</b> Polynomial Regression (Degree=2, Ridge) has the lowest test RMSE (<b>3.419</b>, R²=<b>0.7834</b>),
+                but its gain over linear Ridge Regression (RMSE=<b>3.425</b>, R²=<b>0.7826</b>) is marginal (~0.2%) and is not consistently
+                established across earlier chronological folds (Spring/Summer 2025).
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.dataframe(
+            reg_df.round({"MAE": 3, "MSE": 3, "RMSE": 3, "R2": 4, "TrainTimeSec": 3}),
+            width="stretch",
+            hide_index=True,
+        )
 
         c1, c2 = st.columns(2)
         with c1:
@@ -59,7 +73,8 @@ def render() -> None:
             fig_rmse.update_traces(texttemplate="%{text:.3f}", textposition="outside")
             style_plotly_fig(fig_rmse, height=380, title="Model-Wise Test RMSE (Lower is Better)")
             fig_rmse.update_yaxes(autorange="reversed", title="")
-            fig_rmse.update_layout(legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center"))
+            fig_rmse.update_xaxes(range=[0, float(reg_df["RMSE"].max()) * 1.18], title="Test RMSE (Incidents / Area-Day)")
+            fig_rmse.update_layout(legend=dict(orientation="h", y=-0.24, x=0.5, xanchor="center"))
             st.plotly_chart(fig_rmse, width="stretch")
 
         with c2:
@@ -70,7 +85,8 @@ def render() -> None:
             fig_r2.update_traces(texttemplate="%{text:.4f}", textposition="outside")
             style_plotly_fig(fig_r2, height=380, title="Model-Wise Test R² (Higher is Better)")
             fig_r2.update_yaxes(autorange="reversed", title="")
-            fig_r2.update_layout(legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center"))
+            fig_r2.update_xaxes(range=[0, 0.94], title="Test R²")
+            fig_r2.update_layout(legend=dict(orientation="h", y=-0.24, x=0.5, xanchor="center"))
             st.plotly_chart(fig_r2, width="stretch")
 
     if not sample_df.empty:
@@ -83,8 +99,8 @@ def render() -> None:
                 labels={"actual": "Actual Incidents", "predicted": "Predicted Incidents"},
             )
             max_v = float(max(sample_df["actual"].max(), sample_df["predicted"].max()))
-            fig_ap.add_shape(type="line", x0=0, y0=0, x1=max_v, y1=max_v, line=dict(dash="dash", color=PALETTE["terracotta"]))
-            style_plotly_fig(fig_ap, height=350, title="Actual vs. Predicted Area-Daily Incidents")
+            fig_ap.add_shape(type="line", x0=0, y0=0, x1=max_v, y1=max_v, line=dict(dash="dash", color=PALETTE["terracotta"], width=2.2))
+            style_plotly_fig(fig_ap, height=350, title="Actual vs. Predicted (Dashed y = x Reference)")
             st.plotly_chart(fig_ap, width="stretch")
 
         with c_p2:
@@ -93,8 +109,8 @@ def render() -> None:
                 color_discrete_sequence=[PALETTE["slate"]],
                 labels={"predicted": "Predicted Incidents", "residual": "Residual (Actual - Pred)"},
             )
-            fig_rp.add_hline(y=0, line_dash="dash", line_color=PALETTE["brick"])
-            style_plotly_fig(fig_rp, height=350, title="Residual vs. Predicted Values")
+            fig_rp.add_hline(y=0, line_dash="dash", line_color=PALETTE["brick"], line_width=2.2)
+            style_plotly_fig(fig_rp, height=350, title="Residual vs. Predicted (Zero Reference Line)")
             st.plotly_chart(fig_rp, width="stretch")
 
         c_h, c_l = st.columns(2)
