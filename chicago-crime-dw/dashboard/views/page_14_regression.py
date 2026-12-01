@@ -37,13 +37,13 @@ def render() -> None:
     if best:
         k1, k2, k3, k4 = st.columns(4)
         with k1:
-            render_kpi_card("BEST MODEL (BY TEST RMSE)", str(best.get("Model", "N/A")), "Chronological Holdout Winner", PALETTE["teal"])
+            render_kpi_card("BEST MODEL (BY TEST RMSE)", str(best.get("Model", "N/A")), "Chronological Holdout Winner", PALETTE["forest"])
         with k2:
-            render_kpi_card("TEST RMSE", f"{best.get('RMSE', 0):.3f}", "Incidents / Area-Day")
+            render_kpi_card("TEST RMSE", f"{best.get('RMSE', 0):.3f}", "Incidents / Area-Day", PALETTE["terracotta"])
         with k3:
-            render_kpi_card("TEST MAE", f"{best.get('MAE', 0):.3f}", "Mean Absolute Error")
+            render_kpi_card("TEST MAE", f"{best.get('MAE', 0):.3f}", "Mean Absolute Error", PALETTE["amber"])
         with k4:
-            render_kpi_card("TEST R²", f"{best.get('R2', 0):.4f}", "Explained Variance")
+            render_kpi_card("TEST R²", f"{best.get('R2', 0):.4f}", "Explained Variance", PALETTE["muted_green"])
 
     st.write("")
     if not reg_df.empty:
@@ -79,27 +79,27 @@ def render() -> None:
         with c_p1:
             fig_ap = px.scatter(
                 sample_df, x="actual", y="predicted", opacity=0.45,
-                color_discrete_sequence=[PALETTE["cyan"]],
+                color_discrete_sequence=[PALETTE["forest"]],
                 labels={"actual": "Actual Incidents", "predicted": "Predicted Incidents"},
             )
             max_v = float(max(sample_df["actual"].max(), sample_df["predicted"].max()))
-            fig_ap.add_shape(type="line", x0=0, y0=0, x1=max_v, y1=max_v, line=dict(dash="dash", color=PALETTE["amber"]))
+            fig_ap.add_shape(type="line", x0=0, y0=0, x1=max_v, y1=max_v, line=dict(dash="dash", color=PALETTE["terracotta"]))
             style_plotly_fig(fig_ap, height=350, title="Actual vs. Predicted Area-Daily Incidents")
             st.plotly_chart(fig_ap, width="stretch")
 
         with c_p2:
             fig_rp = px.scatter(
                 sample_df, x="predicted", y="residual", opacity=0.45,
-                color_discrete_sequence=[PALETTE["purple"]],
+                color_discrete_sequence=[PALETTE["slate"]],
                 labels={"predicted": "Predicted Incidents", "residual": "Residual (Actual - Pred)"},
             )
-            fig_rp.add_hline(y=0, line_dash="dash", line_color=PALETTE["red"])
+            fig_rp.add_hline(y=0, line_dash="dash", line_color=PALETTE["brick"])
             style_plotly_fig(fig_rp, height=350, title="Residual vs. Predicted Values")
             st.plotly_chart(fig_rp, width="stretch")
 
         c_h, c_l = st.columns(2)
         with c_h:
-            fig_hist = px.histogram(sample_df, x="residual", nbins=40, color_discrete_sequence=[PALETTE["teal"]])
+            fig_hist = px.histogram(sample_df, x="residual", nbins=40, color_discrete_sequence=[PALETTE["muted_green"]])
             style_plotly_fig(fig_hist, height=330, title="Residual Distribution (Error Normality Check)")
             st.plotly_chart(fig_hist, width="stretch")
         with c_l:
@@ -112,7 +112,7 @@ def render() -> None:
     if not fi_df.empty:
         fig_fi = px.bar(
             fi_df.head(12), x="GBR_Importance", y="Feature", orientation="h",
-            color_discrete_sequence=[PALETTE["accent_blue"]],
+            color_discrete_sequence=[PALETTE["forest"]],
         )
         style_plotly_fig(fig_fi, height=340, title="Top Feature Importances (Gradient Boosting Regressor)")
         fig_fi.update_yaxes(autorange="reversed", title="")

@@ -6,7 +6,9 @@ import streamlit as st
 
 from dashboard.components.data_loader import execute_olap_sql
 from dashboard.components.theme import (
+    CATEGORY_COLOR_MAP,
     PALETTE,
+    SCALE_HEAT,
     render_page_header,
     render_section_heading,
     style_plotly_fig,
@@ -15,7 +17,7 @@ from dashboard.components.theme import (
 
 def render(df: pd.DataFrame, health: dict) -> None:
     render_page_header(
-        "🧊 Interactive OLAP Cube Explorer",
+        "Interactive OLAP Cube Explorer",
         "Execute and inspect Roll-Up, Drill-Down, Slice, Dice, Pivot, and CUBE / GROUPING SETS operations",
         metadata_items=[
             ("OLAP Operations", "6 Standard Cube Ops"),
@@ -79,7 +81,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
                 Period=lambda x: x["year" if "year" in x else "Year"].astype(int).astype(str) + "-" + x["month" if "month" in x else "Month"].astype(int).astype(str).str.zfill(2)
             ),
             x="Period", y="TotalIncidents" if "TotalIncidents" in res_df else "totalincidents",
-            color_discrete_sequence=[PALETTE["accent_blue"]],
+            color_discrete_sequence=[PALETTE["forest"]],
         )
         style_plotly_fig(fig, height=340, title="Roll-Up Output: Monthly → Quarterly → Annual Hierarchy")
         st.plotly_chart(fig, width="stretch")
@@ -105,7 +107,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
             sub = df[(df["year"] == sel_yr) & (df["month"] == sel_mo)]
             res_df = sub.groupby(["month", "hour"], as_index=False).agg(IncidentVolume=("incidentcount", "sum"), Arrests=("arrestflag", "sum"))
             mode = "In-Memory Curated Drill-Down"
-        fig = px.line(res_df, x="hour" if "hour" in res_df else "Hour", y="IncidentVolume" if "IncidentVolume" in res_df else "incidentvolume", markers=True, color_discrete_sequence=[PALETTE["teal"]])
+        fig = px.line(res_df, x="hour" if "hour" in res_df else "Hour", y="IncidentVolume" if "IncidentVolume" in res_df else "incidentvolume", markers=True, color_discrete_sequence=[PALETTE["forest"]])
         style_plotly_fig(fig, height=340, title=f"Drill-Down: Hourly Volume in {sel_yr}-{sel_mo:02d}")
         st.plotly_chart(fig, width="stretch")
 
@@ -137,7 +139,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
         fig = px.bar(
             res_df, x="Incidents" if "Incidents" in res_df else "incidents",
             y="primarytype" if "primarytype" in res_df else "PrimaryType",
-            orientation="h", color_discrete_sequence=[PALETTE["amber"]],
+            orientation="h", color_discrete_sequence=[PALETTE["terracotta"]],
         )
         style_plotly_fig(fig, height=360, title=f"District {sel_dist} Slice: Top Offenses")
         fig.update_yaxes(autorange="reversed", title="")
@@ -180,6 +182,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
             y="IncidentCount" if "IncidentCount" in res_df else "incidentcount",
             color="crimecategorygroup" if "crimecategorygroup" in res_df else "CrimeCategoryGroup",
             barmode="group",
+            color_discrete_map=CATEGORY_COLOR_MAP,
         )
         style_plotly_fig(fig, height=360, title="Multi-Dimensional Dice Sub-Cube")
         st.plotly_chart(fig, width="stretch")
@@ -208,7 +211,7 @@ def render(df: pd.DataFrame, health: dict) -> None:
             piv.columns = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
             res_df = piv.reset_index()
             mode = "In-Memory Curated Pivot"
-        fig = px.imshow(piv, color_continuous_scale="YlOrRd", aspect="auto")
+        fig = px.imshow(piv, color_continuous_scale=SCALE_HEAT, aspect="auto")
         style_plotly_fig(fig, height=380, title="OLAP Pivot Matrix (Hour × Day of Week)")
         st.plotly_chart(fig, width="stretch")
 

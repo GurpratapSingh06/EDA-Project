@@ -13,7 +13,7 @@ from dashboard.components.theme import (
 
 def render() -> None:
     render_page_header(
-        "🏛️ Dimensional Modeling & Warehouse Schema Design",
+        "Dimensional Modeling & Warehouse Schema Design",
         "Evaluation of Star, Snowflake, and Fact Constellation schemas with Entity-Relationship Diagrams",
         metadata_items=[
             ("Selected Model", "Fact Constellation"),

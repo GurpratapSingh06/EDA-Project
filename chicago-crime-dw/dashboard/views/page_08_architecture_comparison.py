@@ -24,8 +24,8 @@ def _arch_mean_ms(bench: dict, prefix: str) -> str:
 
 def render(health: dict, bench: dict) -> None:
     render_page_header(
-        "🔬 Three Data Warehouse Architectures Comparison",
-        "Physical implementation status, architectural pipelines, and fair 497,919-row Measured / Estimated / Qualitative evaluation",
+        "Three Data Warehouse Architectures Comparison",
+        "Physical implementation status, architectural pipelines, and fair 497,919-row evaluation",
         metadata_items=[
             ("Batch PG16", health["batch"]["status"]),
             ("Citus Distributed", health["citus"]["status"]),
@@ -54,7 +54,7 @@ def render(health: dict, bench: dict) -> None:
                     <h4 style="margin:0;color:{PALETTE['text_primary']};">A. Batch Data Warehouse</h4>
                     {status_pill_html("PG16", b['connected'])}
                 </div>
-                <p style="font-size:12px;color:{PALETTE['cyan']};margin-top:4px;"><b>PostgreSQL 16 (Single-Node Relational)</b></p>
+                <p style="font-size:12px;color:{PALETTE['forest']};margin-top:4px;"><b>PostgreSQL 16 (Single-Node Relational)</b></p>
                 <p style="font-size:12.5px;"><b>Pipeline:</b> CSV → Staging → Conformed Dims → Dual Fact Constellation → Certified Mart View</p>
                 <p style="font-size:12.5px;"><b>Records:</b> {b_rows:,} | <b>Size:</b> {b_size} MB | <b>Q1–Q7 Mean:</b> {b_avg}</p>
                 <p style="font-size:12.5px;"><b>Advantages:</b> Full ACID transactions, zero network join shuffle, 17 B-tree indexes, ~10.85 ms constellation queries, native Power BI & ML compatibility.</p>
@@ -74,7 +74,7 @@ def render(health: dict, bench: dict) -> None:
                     <h4 style="margin:0;color:{PALETTE['text_primary']};">B. Distributed Warehouse</h4>
                     {status_pill_html("Citus", c['connected'])}
                 </div>
-                <p style="font-size:12px;color:{PALETTE['cyan']};margin-top:4px;"><b>PostgreSQL + Citus 12.1 (1 Coord + 2 Workers)</b></p>
+                <p style="font-size:12px;color:{PALETTE['terracotta']};margin-top:4px;"><b>PostgreSQL + Citus 12.1 (1 Coord + 2 Workers)</b></p>
                 <p style="font-size:12.5px;"><b>Pipeline:</b> Coordinator → Hash Shard (<code>IncidentID</code>, 16 shards) + Reference Dims → Parallel Worker Scans</p>
                 <p style="font-size:12.5px;"><b>Workers:</b> {c_workers} active | <b>Records:</b> {c_rows:,} | <b>Q1–Q7 Mean:</b> {c_avg}</p>
                 <p style="font-size:12.5px;"><b>Advantages:</b> Horizontal multi-node scale, zero-shuffle joins via reference dimensions, fastest on sharded Q1 (32.24 ms) & Q5 (8.37 ms).</p>
@@ -95,7 +95,7 @@ def render(health: dict, bench: dict) -> None:
                     <h4 style="margin:0;color:{PALETTE['text_primary']};">C. Real-Time & Columnar DW</h4>
                     {status_pill_html("CH", ch['connected'])}
                 </div>
-                <p style="font-size:12px;color:{PALETTE['cyan']};margin-top:4px;"><b>Kafka + Spark Streaming + ClickHouse</b></p>
+                <p style="font-size:12px;color:{PALETTE['amber']};margin-top:4px;"><b>Kafka + Spark Streaming + ClickHouse</b></p>
                 <p style="font-size:12.5px;"><b>Pipeline:</b> Bulk MergeTree ({ch_hist_rows:,} rows) + Kafka → Spark 15m Sliding Window → Stream Store ({ch_stream_rows:,} events)</p>
                 <p style="font-size:12.5px;"><b>Bulk Size:</b> {ch_hist_mb} MB | <b>Q1–Q7 Mean (497K):</b> {ch_avg}</p>
                 <p style="font-size:12.5px;"><b>Advantages:</b> Fastest bulk ingestion (11.64 s), 30.8x columnar compression (9.2 MB), fastest full-scan Q2–Q4 & Q6–Q7, live 15m sliding windows.</p>

@@ -9,6 +9,7 @@ from dashboard.components.data_loader import load_output_table
 from dashboard.components.theme import (
     CHART_COLORS,
     PALETTE,
+    WAREHOUSE_COLOR_MAP,
     render_kpi_card,
     render_page_header,
     render_section_heading,
@@ -20,7 +21,7 @@ def render(bench: dict) -> None:
     hw = bench.get("hardware", {})
     meth = bench.get("methodology", {})
     render_page_header(
-        "⚡ Comparative Performance Benchmark Lab",
+        "Comparative Performance Benchmark Lab",
         "Fair 497,919-row analytical comparison across PostgreSQL Batch, Citus, and ClickHouse + separate Streaming benchmark",
         metadata_items=[
             ("Historical Scope", f"{meth.get('fairness_verified_rows', 497919):,} Identical Rows"),
@@ -58,21 +59,21 @@ def render(bench: dict) -> None:
             "Batch DW (PostgreSQL 16)",
             f"{b_ing.get('rows', 0):,} rows",
             f"Init: {b_ing.get('initial_load_s', 95.92)}s | Size: {b_ing.get('db_size_mb', 0)} MB",
-            PALETTE["cyan"],
+            PALETTE["forest"],
         )
     with k2:
         render_kpi_card(
             "Distributed DW (Citus 12.1)",
             f"{c_ing.get('rows', 0):,} rows",
             f"Bulk: {c_ing.get('bulk_load_s', 37.44)}s ({c_ing.get('throughput_rps', 0):,.0f} r/s) | 16 Shards",
-            PALETTE["cyan"],
+            PALETTE["terracotta"],
         )
     with k3:
         render_kpi_card(
             "ClickHouse Historical DW",
             f"{ch_ing.get('rows', 0):,} rows",
             f"Bulk: {ch_ing.get('bulk_load_s', 11.64)}s ({ch_ing.get('throughput_rps', 0):,.0f} r/s) | {ch_ing.get('db_size_mb', 0)} MB",
-            PALETTE["cyan"],
+            PALETTE["amber"],
         )
 
     st.write("")
@@ -97,24 +98,31 @@ def render(bench: dict) -> None:
             fig_bar = px.bar(
                 filt, x="query_id", y=metric_choice, color="architecture", barmode="group",
                 hover_data=["query_name", "mean_ms", "median_ms", "p95_ms", "dataset_rows"],
+                color_discrete_map=WAREHOUSE_COLOR_MAP,
                 color_discrete_sequence=CHART_COLORS,
             )
-            style_plotly_fig(fig_bar, height=370, title=f"Query Latency by Architecture ({metric_choice}, 497,919 rows)")
-            fig_bar.update_layout(legend=dict(orientation="h", y=-0.18, x=0.5, xanchor="center", font_size=11))
+            style_plotly_fig(fig_bar, height=370, title=f"Query Latency by Architecture (Lower is Faster — {metric_choice}, 497,919 rows)")
+            fig_bar.update_yaxes(title="Latency (ms)")
+            fig_bar.update_xaxes(title="Benchmark Query")
+            fig_bar.update_layout(legend=dict(orientation="h", y=-0.20, x=0.5, xanchor="center", font_size=11))
             st.plotly_chart(fig_bar, width="stretch")
         with c_chart2:
             arch_avg = filt.groupby("architecture", as_index=False).agg(
                 AvgMeanMs=("mean_ms", "mean"),
                 AvgMedianMs=("median_ms", "mean"),
                 AvgP95Ms=("p95_ms", "mean"),
-            ).round(2)
+            ).round(2).sort_values("AvgMeanMs", ascending=True)
             fig_avg = px.bar(
                 arch_avg, x="AvgMeanMs", y="architecture", orientation="h",
-                text="AvgMeanMs", color_discrete_sequence=[PALETTE["cyan"]],
+                text="AvgMeanMs", color="architecture",
+                color_discrete_map=WAREHOUSE_COLOR_MAP,
+                color_discrete_sequence=CHART_COLORS,
             )
             fig_avg.update_traces(texttemplate="%{text:.2f} ms", textposition="outside")
-            style_plotly_fig(fig_avg, height=370, title="Overall Mean Query Latency (Q1–Q7 Average)")
-            fig_avg.update_yaxes(title="")
+            style_plotly_fig(fig_avg, height=370, title="Overall Mean Query Latency (Lower is Faster, Q1–Q7)")
+            fig_avg.update_xaxes(title="Mean Latency (ms)", range=[0, float(arch_avg["AvgMeanMs"].max()) * 1.26])
+            fig_avg.update_yaxes(autorange="reversed", title="")
+            fig_avg.update_layout(showlegend=False)
             st.plotly_chart(fig_avg, width="stretch")
 
         # Ingestion & Storage Comparison
@@ -125,18 +133,22 @@ def render(bench: dict) -> None:
                 {"Architecture": "Citus Distributed", "BulkLoadSeconds": c_ing.get("bulk_load_s", 37.44)},
                 {"Architecture": "ClickHouse Historical", "BulkLoadSeconds": ch_ing.get("bulk_load_s", 11.64)},
             ])
-            fig_ing = px.bar(ing_df, x="Architecture", y="BulkLoadSeconds", text="BulkLoadSeconds", color_discrete_sequence=[PALETTE["teal"]])
+            fig_ing = px.bar(ing_df, x="Architecture", y="BulkLoadSeconds", text="BulkLoadSeconds", color="Architecture", color_discrete_sequence=[PALETTE["forest"], PALETTE["terracotta"], PALETTE["amber"]])
             fig_ing.update_traces(texttemplate="%{text:.2f} s", textposition="outside")
-            style_plotly_fig(fig_ing, height=320, title="Bulk Data Ingestion Time Comparison (Lower is Faster)")
+            style_plotly_fig(fig_ing, height=320, title="Bulk Data Ingestion Time (Lower is Faster)")
+            fig_ing.update_yaxes(title="Elapsed Time (s)")
+            fig_ing.update_layout(showlegend=False)
             st.plotly_chart(fig_ing, width="stretch")
         with c_s2:
             stor_df = pd.DataFrame([
                 {"Architecture": "Batch PG16 (Tables + 17 Indexes)", "SizeMB": b_ing.get("db_size_mb", 283.29)},
                 {"Architecture": "ClickHouse Historical (Compressed)", "SizeMB": ch_ing.get("db_size_mb", 9.2)},
             ])
-            fig_stor = px.bar(stor_df, x="Architecture", y="SizeMB", text="SizeMB", color_discrete_sequence=[PALETTE["amber"]])
+            fig_stor = px.bar(stor_df, x="Architecture", y="SizeMB", text="SizeMB", color="Architecture", color_discrete_sequence=[PALETTE["forest"], PALETTE["amber"]])
             fig_stor.update_traces(texttemplate="%{text:.2f} MB", textposition="outside")
-            style_plotly_fig(fig_stor, height=320, title="Storage Footprint: Row-Oriented PG vs. Columnar ClickHouse")
+            style_plotly_fig(fig_stor, height=320, title="Storage Footprint: Row-Oriented PG vs. Columnar ClickHouse (Lower is Smaller)")
+            fig_stor.update_yaxes(title="Disk Size (MB)")
+            fig_stor.update_layout(showlegend=False)
             st.plotly_chart(fig_stor, width="stretch")
 
     # Full Historical Table + Download
@@ -163,13 +175,13 @@ def render(bench: dict) -> None:
 
     s1, s2, s3, s4 = st.columns(4)
     with s1:
-        render_kpi_card("KAFKA PRODUCER RATE", f"{prod.get('actual_rate_eps', 0)} eps", f"{prod.get('produced_count', 0):,} replay events", PALETTE["cyan"])
+        render_kpi_card("KAFKA PRODUCER RATE", f"{prod.get('actual_rate_eps', 0)} eps", f"{prod.get('produced_count', 0):,} replay events", PALETTE["forest"])
     with s2:
-        render_kpi_card("SPARK MICRO-BATCH", f"{spk.get('processing_time_ms', 0)} ms", f"{spk.get('ingestion_rate_eps', 0)} eps ({spk.get('status', 'OFFLINE')})", PALETTE["cyan"])
+        render_kpi_card("SPARK MICRO-BATCH", f"{spk.get('processing_time_ms', 0)} ms", f"{spk.get('ingestion_rate_eps', 0)} eps ({spk.get('status', 'OFFLINE')})", PALETTE["terracotta"])
     with s3:
-        render_kpi_card("STREAM RAW EVENTS", f"{sb.get('raw_events', 0):,}", "crime_events_raw (ReplacingMergeTree)", PALETTE["cyan"])
+        render_kpi_card("STREAM RAW EVENTS", f"{sb.get('raw_events', 0):,}", "crime_events_raw (ReplacingMergeTree)", PALETTE["slate"])
     with s4:
-        render_kpi_card("15M SLIDING WINDOWS", f"{sb.get('window_15m_aggs', 0):,}", "crime_window_15m_agg", PALETTE["cyan"])
+        render_kpi_card("15M SLIDING WINDOWS", f"{sb.get('window_15m_aggs', 0):,}", "crime_window_15m_agg", PALETTE["amber"])
 
     sq_list = sb.get("streaming_query_latencies", [])
     if sq_list:

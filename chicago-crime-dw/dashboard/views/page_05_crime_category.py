@@ -5,8 +5,9 @@ import plotly.express as px
 import streamlit as st
 
 from dashboard.components.theme import (
-    CHART_COLORS,
+    CATEGORY_COLOR_MAP,
     PALETTE,
+    SCALE_TERRACOTTA,
     render_kpi_card,
     render_page_header,
     render_section_heading,
@@ -56,7 +57,7 @@ def render(df: pd.DataFrame) -> None:
             "HIGHEST CLEARANCE CATEGORY",
             str(top_arr["crimecategorygroup"]) if top_arr is not None else "N/A",
             f"{top_arr['ArrestRate']:.2f}% arrest rate" if top_arr is not None else "",
-            PALETTE["teal"],
+            PALETTE["terracotta"],
         )
     with k3:
         render_kpi_card(
@@ -71,7 +72,7 @@ def render(df: pd.DataFrame) -> None:
     with c1:
         fig_vol = px.bar(
             cat_agg, x="Incidents", y="crimecategorygroup", orientation="h",
-            text="SharePct", color="crimecategorygroup", color_discrete_sequence=CHART_COLORS,
+            text="SharePct", color="crimecategorygroup", color_discrete_map=CATEGORY_COLOR_MAP,
         )
         fig_vol.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
         style_plotly_fig(fig_vol, height=350, title="Incident Volume & Share by Crime Category")
@@ -83,7 +84,7 @@ def render(df: pd.DataFrame) -> None:
         fig_arr = px.bar(
             cat_agg.sort_values("ArrestRate", ascending=False),
             x="ArrestRate", y="crimecategorygroup", orientation="h",
-            text="ArrestRate", color="ArrestRate", color_continuous_scale="Teal",
+            text="ArrestRate", color="ArrestRate", color_continuous_scale=SCALE_TERRACOTTA,
         )
         fig_arr.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
         style_plotly_fig(fig_arr, height=350, title="Arrest Clearance Rate (%) by Crime Category")
@@ -102,7 +103,7 @@ def render(df: pd.DataFrame) -> None:
     monthly_cat["YearMonth"] = monthly_cat["year"].astype(str) + "-" + monthly_cat["month"].astype(str).str.zfill(2)
     fig_tr = px.line(
         monthly_cat, x="YearMonth", y="Incidents", color="crimecategorygroup",
-        markers=True, color_discrete_sequence=CHART_COLORS,
+        markers=True, color_discrete_map=CATEGORY_COLOR_MAP,
     )
     style_plotly_fig(fig_tr, height=360, title="Monthly Incident Trajectory by Crime Category")
     fig_tr.update_layout(legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center"))
@@ -118,8 +119,8 @@ def render(df: pd.DataFrame) -> None:
     )
     dist_cat["District"] = "Dist " + dist_cat["district"].astype(str)
     fig_dc = px.bar(
-        dist_cat, x="District", y="Incidents", color="crimecategorygroup",
-        barmode="stack", color_discrete_sequence=CHART_COLORS,
+        dist_cat, x="District", y="Incidents", color="crimecategorygroup", barmode="stack",
+        color_discrete_map=CATEGORY_COLOR_MAP,
     )
     style_plotly_fig(fig_dc, height=360, title="Category Composition Across Top 12 Police Districts")
     fig_dc.update_layout(legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center"))

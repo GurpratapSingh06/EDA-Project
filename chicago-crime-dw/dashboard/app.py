@@ -72,7 +72,7 @@ NAV_GROUPS = [
         ("arm", "12. Association Rule Mining"),
         ("decision_tree", "13. Decision Tree Analysis"),
         ("regression", "14. Regression Analysis"),
-        ("model_comp", "15. Model Comparison & Evaluation"),
+        ("model_comp", "15. Model Comparison"),
     ]),
     ("INSIGHTS", [
         ("insights", "16. Insights & Recommendations"),
@@ -114,7 +114,7 @@ with st.sidebar:
 
     for group_name, items in NAV_GROUPS:
         st.markdown(
-            f"<div style='font-size:10px;font-weight:700;color:{PALETTE['text_muted']};letter-spacing:0.08em;margin:7px 0 2px 4px;'>{group_name}</div>",
+            f"<div style='font-size:9.5px;font-weight:700;color:#8E998D;letter-spacing:0.09em;margin:12px 0 3px 4px;'>{group_name}</div>",
             unsafe_allow_html=True,
         )
         for page_key, page_label in items:
@@ -152,11 +152,11 @@ with st.sidebar:
 
     st.markdown(
         f"""
-        <div class="cci-card" style="padding:10px 12px;margin-top:8px;">
-            <div style="font-size:10px;font-weight:700;color:{PALETTE['cyan']};letter-spacing:0.06em;margin-bottom:5px;">
+        <div class="cci-sidebar-status">
+            <div style="font-size:9.5px;font-weight:700;color:#A7AFA6;letter-spacing:0.08em;margin-bottom:4px;">
                 INFRASTRUCTURE STATUS
             </div>
-            <div style="font-size:11px;color:{PALETTE['text_secondary']};margin-bottom:5px;">
+            <div style="font-size:11px;color:#D2D8D1;margin-bottom:6px;font-variant-numeric:tabular-nums;">
                 Dataset: 2024–2025 ({len(df_all):,} rows)
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;">

@@ -8,6 +8,7 @@ from dashboard.components.data_loader import load_ml_json, load_output_table
 from dashboard.components.theme import (
     CHART_COLORS,
     PALETTE,
+    SCALE_FOREST,
     render_kpi_card,
     render_page_header,
     render_section_heading,
@@ -48,21 +49,21 @@ def render() -> None:
             "BEST REGRESSION MODEL",
             str(best_reg["Model"]) if best_reg is not None else "N/A",
             f"RMSE: {best_reg['RMSE']:.3f} | R²: {best_reg['R2']:.4f}" if best_reg is not None else "",
-            PALETTE["teal"],
+            PALETTE["forest"],
         )
     with k2:
         render_kpi_card(
             "BEST CLASSIFIER (ROC-AUC)",
             str(best_dt["Model"]) if best_dt is not None else "N/A",
             f"ROC-AUC: {best_dt['ROC_AUC']:.4f} | Recall: {best_dt['Recall']:.4f}" if best_dt is not None else "",
-            PALETTE["cyan"],
+            PALETTE["terracotta"],
         )
     with k3:
         render_kpi_card(
             "FASTEST FULL-DATASET ARM",
             str(fastest_arm["Algorithm"]) if fastest_arm is not None else "N/A",
             f"Runtime: {fastest_arm['RuntimeSec']:.3f}s" if fastest_arm is not None else "",
-            PALETTE["accent_blue"],
+            PALETTE["amber"],
         )
 
     st.write("")
@@ -70,7 +71,7 @@ def render() -> None:
     if not reg_df.empty:
         c1, c2 = st.columns(2)
         with c1:
-            fig_r = px.bar(reg_df, x="RMSE", y="Model", orientation="h", color="TrainTimeSec", color_continuous_scale="Teal")
+            fig_r = px.bar(reg_df, x="RMSE", y="Model", orientation="h", color="TrainTimeSec", color_continuous_scale=SCALE_FOREST)
             style_plotly_fig(fig_r, height=360, title="Test RMSE vs. Training Time")
             fig_r.update_yaxes(autorange="reversed", title="")
             st.plotly_chart(fig_r, width="stretch")

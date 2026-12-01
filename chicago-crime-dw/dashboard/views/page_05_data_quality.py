@@ -16,7 +16,7 @@ from dashboard.components.theme import (
 
 def render() -> None:
     render_page_header(
-        "🛠️ Data Quality Audit & ETL Observability",
+        "Data Quality Audit & ETL Observability",
         "End-to-end lineage from City of Chicago Socrata API (ijzp-q8t2) through curation, staging, and warehouse reconciliation",
         metadata_items=[
             ("Row Reconciliation", "497,919 / 497,919 (100%)"),
@@ -27,13 +27,13 @@ def render() -> None:
 
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        render_kpi_card("Raw Extracted Rows", "497,919", "103.17 MB CSV (86.44 s)", PALETTE["accent_blue"])
+        render_kpi_card("Raw Extracted Rows", "497,919", "103.17 MB CSV (86.44 s)", PALETTE["forest"])
     with k2:
-        render_kpi_card("Curated Retained Rows", "497,919", "203.07 MB | 0 Rows Dropped", PALETTE["teal"])
+        render_kpi_card("Curated Retained Rows", "497,919", "203.07 MB | 0 Rows Dropped", PALETTE["muted_green"])
     with k3:
         render_kpi_card("Null GPS Coordinates", "4,904 (0.98%)", "Preserved via has_valid_coordinates=0", PALETTE["amber"])
     with k4:
-        render_kpi_card("Exact Duplicates", "0", "51 shared Case Numbers retained", PALETTE["purple"])
+        render_kpi_card("Exact Duplicates", "0", "51 shared Case Numbers retained", PALETTE["slate"])
 
     st.write("")
     render_section_heading("Pre-Cleaning Missing Value Profile", "Measured by etl/profile_data.py across 21 raw columns")

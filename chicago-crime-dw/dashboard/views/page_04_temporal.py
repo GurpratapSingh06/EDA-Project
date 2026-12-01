@@ -6,6 +6,7 @@ import streamlit as st
 
 from dashboard.components.theme import (
     PALETTE,
+    SCALE_HEAT,
     render_kpi_card,
     render_page_header,
     style_plotly_fig,
@@ -14,12 +15,11 @@ from dashboard.components.theme import (
 
 def render(df: pd.DataFrame) -> None:
     render_page_header(
-        "🕒 Temporal & Diurnal Intelligence",
+        "Temporal & Diurnal Intelligence",
         "24-hour diurnal cycles, day-of-week matrices, weekend displacement, and seasonal volatility",
         metadata_items=[
             ("Granularity", "Hour × Day × Month"),
             ("Night Window", "21:00 – 04:59"),
-            ("Reporting Span", "Jan 2024 – Dec 2025"),
         ],
     )
 
@@ -31,9 +31,9 @@ def render(df: pd.DataFrame) -> None:
 
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        render_kpi_card("Peak Crime Hour", f"{int(peak_hr['hour']):02d}:00", f"{int(peak_hr['Incidents']):,} incidents", PALETTE["red"])
+        render_kpi_card("Peak Crime Hour", f"{int(peak_hr['hour']):02d}:00", f"{int(peak_hr['Incidents']):,} incidents", PALETTE["brick"])
     with k2:
-        render_kpi_card("Diurnal Nadir", f"{int(nadir_hr['hour']):02d}:00", f"{int(nadir_hr['Incidents']):,} incidents", PALETTE["teal"])
+        render_kpi_card("Diurnal Nadir", f"{int(nadir_hr['hour']):02d}:00", f"{int(nadir_hr['Incidents']):,} incidents", PALETTE["forest"])
     with k3:
         render_kpi_card("Night Share (21:00–04:59)", f"{night_pct:.2f}%", "Elevated tactical patrol window", PALETTE["purple"])
     with k4:
@@ -48,7 +48,7 @@ def render(df: pd.DataFrame) -> None:
     fig_hm = px.imshow(
         heat_pivot,
         labels=dict(x="Hour of Day (0–23)", y="Day of Week", color="Incidents"),
-        color_continuous_scale="YlOrRd",
+        color_continuous_scale=SCALE_HEAT,
     )
     style_plotly_fig(fig_hm, height=400, title="24 × 7 Day-of-Week × Hour Incident Concentration Heatmap")
     st.plotly_chart(fig_hm, width="stretch")
@@ -59,7 +59,7 @@ def render(df: pd.DataFrame) -> None:
         wk["Period"] = wk["isweekend"].map({1: "Weekend (Sat–Sun)", 0: "Weekday (Mon–Fri)"})
         fig_wk = px.line(
             wk, x="hour", y="Incidents", color="Period", markers=True,
-            color_discrete_map={"Weekend (Sat–Sun)": PALETTE["amber"], "Weekday (Mon–Fri)": PALETTE["accent_blue"]},
+            color_discrete_map={"Weekend (Sat–Sun)": PALETTE["terracotta"], "Weekday (Mon–Fri)": PALETTE["forest"]},
         )
         style_plotly_fig(fig_wk, height=350, title="Weekday vs. Weekend Diurnal Curve")
         fig_wk.update_xaxes(title="Hour of Day")
@@ -72,7 +72,7 @@ def render(df: pd.DataFrame) -> None:
             .reindex(days_order)
             .reset_index()
         )
-        fig_dow = px.bar(dow, x="dayname", y="Incidents", color_discrete_sequence=[PALETTE["teal"]])
+        fig_dow = px.bar(dow, x="dayname", y="Incidents", color_discrete_sequence=[PALETTE["forest"]])
         style_plotly_fig(fig_dow, height=350, title="Day-of-Week Total Incident Volume")
         fig_dow.update_xaxes(title="")
         st.plotly_chart(fig_dow, width="stretch")
@@ -87,7 +87,7 @@ def render(df: pd.DataFrame) -> None:
     m_df["Year"] = m_df["year"].astype(str)
     fig_season = px.line(
         m_df, x="month", y="Incidents", color="Year", markers=True,
-        color_discrete_map={"2024": PALETTE["accent_blue"], "2025": PALETTE["teal"]},
+        color_discrete_map={"2024": PALETTE["slate"], "2025": PALETTE["forest"]},
     )
     style_plotly_fig(fig_season, height=340, title="Seasonal Monthly Comparison (2024 vs. 2025)")
     fig_season.update_xaxes(dtick=1, title="Month (1 = Jan, 12 = Dec)")

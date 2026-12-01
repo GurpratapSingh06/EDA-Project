@@ -9,6 +9,7 @@ from dashboard.components.data_loader import load_ml_json, load_output_table
 from dashboard.components.theme import (
     CHART_COLORS,
     PALETTE,
+    SCALE_FOREST,
     render_kpi_card,
     render_page_header,
     render_section_heading,
@@ -90,7 +91,7 @@ def render() -> None:
         with c1:
             if not roc_df.empty:
                 fig_roc = px.line(roc_df, x="FPR", y="TPR", color="Model", color_discrete_sequence=CHART_COLORS)
-                fig_roc.add_shape(type="line", x0=0, y0=0, x1=1, y1=1, line=dict(dash="dash", color="#64748B"))
+                fig_roc.add_shape(type="line", x0=0, y0=0, x1=1, y1=1, line=dict(dash="dash", color=PALETTE["neutral_grey"]))
                 style_plotly_fig(fig_roc, height=370, title="ROC Curves Across Decision Tree Configurations")
                 fig_roc.update_layout(legend=dict(orientation="h", y=-0.25, x=0.5, xanchor="center", font_size=10))
                 st.plotly_chart(fig_roc, width="stretch")
@@ -104,7 +105,7 @@ def render() -> None:
                 text_auto=",",
                 x=["Pred: No Arrest (0)", "Pred: Arrest (1)"],
                 y=["Actual: No Arrest (0)", "Actual: Arrest (1)"],
-                color_continuous_scale="Blues",
+                color_continuous_scale=SCALE_FOREST,
             )
             style_plotly_fig(fig_cm, height=330, title=f"Confusion Matrix — {sel_model}")
             fig_cm.update_layout(coloraxis_showscale=False)
@@ -115,7 +116,7 @@ def render() -> None:
         if not fi_df.empty:
             fig_fi = px.bar(
                 fi_df.head(12), x="Importance", y="Feature", orientation="h",
-                color_discrete_sequence=[PALETTE["cyan"]],
+                color_discrete_sequence=[PALETTE["forest"]],
             )
             style_plotly_fig(fig_fi, height=380, title="Top 12 CART Feature Importances (Gini)")
             fig_fi.update_yaxes(autorange="reversed", title="")

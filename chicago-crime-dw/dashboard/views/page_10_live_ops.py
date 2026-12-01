@@ -20,7 +20,7 @@ from streaming.replay_manager import get_replay_status, start_replay, stop_repla
 
 def render(health: dict) -> None:
     render_page_header(
-        "📡 Live Operations — Historical Event Replay Monitor",
+        "Live Operations — Historical Event Replay Monitor",
         "Real-time streaming telemetry over Apache Kafka, PySpark Structured Streaming, and ClickHouse",
         badge_text="HISTORICAL REPLAY SIMULATION (NOT LIVE CPD FEED)",
         badge_kind="warn",
@@ -83,11 +83,11 @@ def render(health: dict) -> None:
 
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        render_kpi_card("Producer Status", prod.get("status", "IDLE"), f"Produced: {prod.get('produced_count', 0):,}", PALETTE["accent_blue"])
+        render_kpi_card("Producer Status", prod.get("status", "IDLE"), f"Produced: {prod.get('produced_count', 0):,}", PALETTE["slate"])
     with k2:
-        render_kpi_card("Ingestion Rate", f"{prod.get('actual_rate_eps', 0)} eps", f"Target: {speed} eps", PALETTE["teal"])
+        render_kpi_card("Ingestion Rate", f"{prod.get('actual_rate_eps', 0)} eps", f"Target: {speed} eps", PALETTE["forest"])
     with k3:
-        render_kpi_card("ClickHouse Raw Events", f"{raw_cnt:,}" if ch_on else "OFFLINE", "crime_events_raw", PALETTE["purple"])
+        render_kpi_card("ClickHouse Raw Events", f"{raw_cnt:,}" if ch_on else "OFFLINE", "crime_events_raw", PALETTE["terracotta"])
     with k4:
         render_kpi_card("15m Sliding Windows", f"{win_cnt:,}" if ch_on else "OFFLINE", "crime_window_15m_agg", PALETTE["amber"])
 
@@ -111,7 +111,7 @@ def render(health: dict) -> None:
         """)
         if dist_res.result_rows:
             df_d = pd.DataFrame(dist_res.result_rows, columns=["District", "Incidents", "Arrests"])
-            fig_d = px.bar(df_d, x="District", y="Incidents", color_discrete_sequence=[PALETTE["accent_blue"]])
+            fig_d = px.bar(df_d, x="District", y="Incidents", color_discrete_sequence=[PALETTE["forest"]])
             style_plotly_fig(fig_d, height=340, title="Live District Activity (ClickHouse)")
             st.plotly_chart(fig_d, width="stretch")
         else:
@@ -125,7 +125,7 @@ def render(health: dict) -> None:
         """)
         if win_res.result_rows:
             df_w = pd.DataFrame(win_res.result_rows, columns=["WindowStart", "Incidents"]).sort_values("WindowStart")
-            fig_w = px.line(df_w, x="WindowStart", y="Incidents", markers=True, color_discrete_sequence=[PALETTE["teal"]])
+            fig_w = px.line(df_w, x="WindowStart", y="Incidents", markers=True, color_discrete_sequence=[PALETTE["terracotta"]])
             style_plotly_fig(fig_w, height=340, title="15-Minute Sliding-Window Trend (Spark → ClickHouse)")
             st.plotly_chart(fig_w, width="stretch")
         else:

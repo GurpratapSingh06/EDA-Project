@@ -8,6 +8,7 @@ from dashboard.components.data_loader import load_ml_json, load_output_table
 from dashboard.components.theme import (
     CHART_COLORS,
     PALETTE,
+    SCALE_TERRACOTTA,
     render_kpi_card,
     render_page_header,
     render_section_heading,
@@ -125,12 +126,12 @@ def render() -> None:
                 fig_sc = px.scatter(
                     filt.head(250), x="support", y="confidence", size="lift", color="lift",
                     hover_data=["antecedents_str", "consequents_str"],
-                    color_continuous_scale="Teal",
+                    color_continuous_scale=SCALE_TERRACOTTA,
                 )
                 style_plotly_fig(fig_sc, height=360, title="Support vs. Confidence Bubble Plot (Size/Color = Lift)")
                 st.plotly_chart(fig_sc, width="stretch")
             with c_hi:
-                fig_lift = px.histogram(filt, x="lift", nbins=25, color_discrete_sequence=[PALETTE["cyan"]])
+                fig_lift = px.histogram(filt, x="lift", nbins=25, color_discrete_sequence=[PALETTE["forest"]])
                 style_plotly_fig(fig_lift, height=360, title="Lift Distribution Across Filtered Rules")
                 st.plotly_chart(fig_lift, width="stretch")
 
@@ -146,7 +147,7 @@ def render() -> None:
             top_fi = fi_df[fi_df["length"] >= 2].head(15)
             fig_fi = px.bar(
                 top_fi, x="support", y="itemset", orientation="h",
-                color_discrete_sequence=[PALETTE["accent_blue"]],
+                color_discrete_sequence=[PALETTE["forest"]],
             )
             style_plotly_fig(fig_fi, height=400, title="Top 15 Multi-Item Frequent Itemsets")
             fig_fi.update_yaxes(autorange="reversed", title="")

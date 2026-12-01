@@ -5,7 +5,11 @@ import plotly.express as px
 import streamlit as st
 
 from dashboard.components.theme import (
+    CATEGORY_COLOR_MAP,
     PALETTE,
+    SCALE_FOREST,
+    SCALE_HEAT,
+    SCALE_TERRACOTTA,
     render_kpi_card,
     render_page_header,
     render_section_heading,
@@ -15,7 +19,7 @@ from dashboard.components.theme import (
 
 def render(df: pd.DataFrame) -> None:
     render_page_header(
-        "📍 Geographic Hotspots & Spatial Concentration",
+        "Geographic Hotspots & Spatial Concentration",
         "Police district rankings, Chicago community area hotspots, and verified coordinate density mapping",
         metadata_items=[
             ("Police Districts", f"{df['district'].nunique()}"),
@@ -43,20 +47,20 @@ def render(df: pd.DataFrame) -> None:
             "#1 Hotspot Community Area",
             top_row["Area"] if top_row is not None else "N/A",
             f"{int(top_row['Incidents']):,} incidents" if top_row is not None else "",
-            PALETTE["red"],
+            PALETTE["brick"],
         )
     with k2:
         share_top5 = top10_ca.head(5)["Incidents"].sum() / max(len(df), 1) * 100
         render_kpi_card("Top 5 Areas Share", f"{share_top5:.2f}%", "Concentration across 77 areas", PALETTE["amber"])
     with k3:
-        render_kpi_card("Unknown / Unmapped Area (-1)", f"{unknown_ca:,}", "Preserved via sentinel key (-1)", PALETTE["accent_blue"])
+        render_kpi_card("Unknown / Unmapped Area (-1)", f"{unknown_ca:,}", "Preserved via sentinel key (-1)", PALETTE["slate"])
 
     st.write("")
     c1, c2 = st.columns([6, 6])
     with c1:
         fig_ca = px.bar(
             top10_ca, x="Incidents", y="Area", orientation="h",
-            color="ArrestRate", color_continuous_scale="YlOrRd",
+            color="ArrestRate", color_continuous_scale=SCALE_HEAT,
         )
         style_plotly_fig(fig_ca, height=400, title="Top 10 Chicago Community Area Hotspots")
         fig_ca.update_yaxes(autorange="reversed", title="")
@@ -74,7 +78,7 @@ def render(df: pd.DataFrame) -> None:
 
         fig_dist = px.bar(
             dist_df, x="district", y="Incidents", color="ArrestRate",
-            color_continuous_scale="Teal",
+            color_continuous_scale=SCALE_TERRACOTTA,
             labels={"district": "Police District", "ArrestRate": "Arrest Rate (%)"},
         )
         style_plotly_fig(fig_dist, height=400, title="Police District Volume & Arrest Clearance Rate")
@@ -86,7 +90,7 @@ def render(df: pd.DataFrame) -> None:
         index="communityarea", columns="crimecategorygroup", values="incidentcount", aggfunc="sum", fill_value=0
     )
     heat_df.index = ["Area " + str(int(i)) for i in heat_df.index]
-    fig_hm = px.imshow(heat_df, color_continuous_scale="Blues", aspect="auto")
+    fig_hm = px.imshow(heat_df, color_continuous_scale=SCALE_FOREST, aspect="auto")
     style_plotly_fig(fig_hm, height=420, title="Top 15 Community Areas × Crime Category Group")
     st.plotly_chart(fig_hm, width="stretch")
 
@@ -105,10 +109,11 @@ def render(df: pd.DataFrame) -> None:
                 lat="latitude",
                 lon="longitude",
                 color="crimecategorygroup",
+                color_discrete_map=CATEGORY_COLOR_MAP,
                 zoom=9.6,
                 center={"lat": 41.84, "lon": -87.68},
-                opacity=0.45,
-                map_style="carto-darkmatter",
+                opacity=0.50,
+                map_style="carto-positron",
                 height=470,
             )
             fig_map.update_layout(margin=dict(l=0, r=0, t=30, b=0), paper_bgcolor="rgba(0,0,0,0)")

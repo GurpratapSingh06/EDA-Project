@@ -6,8 +6,9 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from dashboard.components.theme import (
-    CHART_COLORS,
+    CATEGORY_COLOR_MAP,
     PALETTE,
+    SCALE_FOREST,
     render_kpi_card,
     render_page_header,
     render_section_heading,
@@ -17,17 +18,14 @@ from dashboard.components.theme import (
 
 def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
     render_page_header(
-        "🛡️ Chicago Crime Intelligence: System-Wide Overview",
-        "Crime Incident & Public Safety Analytics | January 2024 – December 2025",
+        "Chicago Crime Intelligence: System-Wide Overview",
+        "Citywide incident volume, clearance performance, and temporal-spatial distribution (Jan 2024 – Dec 2025)",
         metadata_items=[
-            ("Dataset", "City of Chicago Open Data"),
-            ("Records", f"{len(df):,}"),
-            ("Architectures", "Batch, Distributed, Real-Time"),
+            ("Filtered Incidents", f"{len(df):,}"),
             ("Reporting Period", "2024–2025"),
         ],
     )
 
-    # 6 Compact Cyan KPI Cards
     total_inc = len(df)
     total_arr = int(df["arrestflag"].sum())
     arr_rate = (total_arr / total_inc * 100.0) if total_inc else 0.0
@@ -39,20 +37,19 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
 
     k1, k2, k3, k4, k5, k6 = st.columns(6)
     with k1:
-        render_kpi_card("TOTAL INCIDENTS", f"{total_inc:,}", "24-Month Cumulative", PALETTE["cyan"])
+        render_kpi_card("TOTAL INCIDENTS", f"{total_inc:,}", "24-Month Cumulative", PALETTE["forest"])
     with k2:
-        render_kpi_card("TOTAL ARRESTS", f"{total_arr:,}", "Custodial Apprehensions", PALETTE["cyan"])
+        render_kpi_card("TOTAL ARRESTS", f"{total_arr:,}", "Custodial Apprehensions", PALETTE["terracotta"])
     with k3:
-        render_kpi_card("ARREST RATE", f"{arr_rate:.2f}%", "Citywide Clearance", PALETTE["cyan"])
+        render_kpi_card("ARREST RATE", f"{arr_rate:.2f}%", "Citywide Clearance", PALETTE["terracotta"])
     with k4:
-        render_kpi_card("DOMESTIC INCIDENT RATE", f"{dom_rate:.2f}%", f"{total_dom:,} Domestic Cases", PALETTE["cyan"])
+        render_kpi_card("DOMESTIC INCIDENT RATE", f"{dom_rate:.2f}%", f"{total_dom:,} Domestic Cases", PALETTE["amber"])
     with k5:
-        render_kpi_card("NIGHT INCIDENT PERCENTAGE", f"{night_rate:.2f}%", f"{total_night:,} Night (21:00–04:59)", PALETTE["cyan"])
+        render_kpi_card("NIGHT INCIDENT SHARE", f"{night_rate:.2f}%", f"{total_night:,} Night (21:00–04:59)", PALETTE["brick"])
     with k6:
-        render_kpi_card("COMMUNITY AREAS", f"{n_areas}", "Active Chicago Areas", PALETTE["cyan"])
+        render_kpi_card("COMMUNITY AREAS", f"{n_areas}", "Active Chicago Areas", PALETTE["slate"])
 
     st.write("")
-    # Row 1: Two-column charts (Monthly Line Chart + Category Donut Chart)
     c1, c2 = st.columns(2)
     with c1:
         monthly = (
@@ -65,9 +62,9 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
 
         fig_m = px.line(
             monthly, x="YearMonth", y="Incidents", markers=True,
-            color_discrete_sequence=[PALETTE["cyan"]],
+            color_discrete_sequence=[PALETTE["forest"]],
         )
-        fig_m.update_traces(line=dict(width=2.5), marker=dict(size=6))
+        fig_m.update_traces(line=dict(width=2.4), marker=dict(size=5.5))
         style_plotly_fig(fig_m, height=350, title="Monthly Crime Incident Trend (2024–2025)")
         fig_m.update_xaxes(title="Month")
         fig_m.update_yaxes(title="Total Incidents")
@@ -78,20 +75,19 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         cat_df.columns = ["Category", "Count"]
         fig_cat = px.pie(
             cat_df, values="Count", names="Category", hole=0.52,
-            color_discrete_sequence=CHART_COLORS,
+            color="Category", color_discrete_map=CATEGORY_COLOR_MAP,
         )
         fig_cat.update_traces(textposition="inside", textinfo="percent")
         style_plotly_fig(fig_cat, height=350, title="Crime Category Distribution")
         fig_cat.update_layout(legend=dict(orientation="h", y=-0.12, x=0.5, xanchor="center", font_size=11))
         st.plotly_chart(fig_cat, width="stretch")
 
-    # Row 2: Two-column charts (Hourly Bar Chart + District Horizontal Bar Chart)
     r2_c1, r2_c2 = st.columns(2)
     with r2_c1:
         hr_df = df.groupby("hour").agg(Incidents=("incidentcount", "sum")).reset_index()
         fig_hr = px.bar(
             hr_df, x="hour", y="Incidents",
-            color="Incidents", color_continuous_scale=["#0E7490", "#22D3EE"],
+            color="Incidents", color_continuous_scale=SCALE_FOREST,
         )
         style_plotly_fig(fig_hr, height=340, title="Hourly Crime Incident Distribution (24-Hour Cycle)")
         fig_hr.update_layout(coloraxis_showscale=False)
@@ -109,13 +105,12 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         dist_df["DistrictLabel"] = "District " + dist_df["district"].astype(str)
         fig_dist = px.bar(
             dist_df, x="Incidents", y="DistrictLabel", orientation="h",
-            color_discrete_sequence=[PALETTE["primary_blue"]],
+            color_discrete_sequence=[PALETTE["forest"]],
         )
         style_plotly_fig(fig_dist, height=340, title="Top 12 Police Districts by Incident Volume")
         fig_dist.update_yaxes(autorange="reversed", title="")
         st.plotly_chart(fig_dist, width="stretch")
 
-    # Row 3: Top 5 Community Areas + Year-over-Year Monthly Comparison
     r3_c1, r3_c2 = st.columns([5, 7])
     with r3_c1:
         ca_top5 = (
@@ -129,7 +124,7 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         ca_top5["AreaLabel"] = "Community Area " + ca_top5["communityarea"].astype(int).astype(str)
         fig_ca = px.bar(
             ca_top5, x="Incidents", y="AreaLabel", orientation="h",
-            color_discrete_sequence=[PALETTE["teal"]],
+            color_discrete_sequence=[PALETTE["muted_green"]],
         )
         style_plotly_fig(fig_ca, height=310, title="Top 5 Chicago Community Areas")
         fig_ca.update_yaxes(autorange="reversed", title="")
@@ -145,7 +140,7 @@ def render(df: pd.DataFrame, data_source: str, health: dict) -> None:
         yoy["Year"] = yoy["year"].astype(str)
         fig_yoy = px.line(
             yoy, x="month", y="Incidents", color="Year", markers=True,
-            color_discrete_map={"2024": PALETTE["accent_blue"], "2025": PALETTE["teal"]},
+            color_discrete_map={"2024": PALETTE["slate"], "2025": PALETTE["forest"]},
         )
         style_plotly_fig(fig_yoy, height=310, title="Year-over-Year Monthly Comparison (2024 vs. 2025)")
         fig_yoy.update_xaxes(dtick=1, title="Month (1–12)")

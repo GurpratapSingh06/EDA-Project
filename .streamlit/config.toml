@@ -8,8 +8,8 @@ gatherUsageStats = false
 showSidebarNavigation = false
 
 [theme]
-base = "dark"
-backgroundColor = "#070D1A"
-secondaryBackgroundColor = "#0A1324"
-textColor = "#F8FAFC"
-primaryColor = "#22D3EE"
+base = "light"
+backgroundColor = "#F5F2EA"
+secondaryBackgroundColor = "#EAE5D9"
+textColor = "#252B27"
+primaryColor = "#315B48"

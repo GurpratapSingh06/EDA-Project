@@ -33,7 +33,7 @@ def _evaluate_best_architecture(bench: dict) -> dict:
 
 def render(bench: dict) -> None:
     render_page_header(
-        "💡 Empirical Insights, Policy Recommendations & Architecture Selection",
+        "Empirical Insights, Policy Recommendations & Architecture Selection",
         "Ten verified public safety findings and an evidence-backed final warehouse architecture recommendation",
         metadata_items=[
             ("Findings", "10 Empirical Analyses"),
@@ -91,7 +91,7 @@ def render(bench: dict) -> None:
     with tab_pred:
         st.markdown(
             """
-            <div class="cci-card"><b>Predictive Insights:</b> Area-daily crime volume exhibits strong short-term autocorrelation (Ridge Regression <b>R² = 0.7826</b>, RMSE = 3.425). FP-Growth mines association rules <b>1.7x faster</b> than Apriori. Pruned Decision Trees capture proactive enforcement signals (ROC-AUC <b>0.7392</b>) while remaining strictly bounded to aggregate planning.</div>
+            <div class="cci-card"><b>Predictive Insights:</b> Area-daily crime volume exhibits strong short-term autocorrelation (Polynomial Degree=2 Ridge <b>R² = 0.7834</b>, RMSE = 3.419; Linear Ridge <b>R² = 0.7826</b>, RMSE = 3.425). On the full 497,919-row dataset, FP-Growth mines association rules in <b>3.346 s</b> (~3.7x faster than Apriori at 12.248 s). CART Decision Trees (depth=8, balanced) capture proactive enforcement signals (ROC-AUC <b>0.8040</b>) for historical pattern analysis only and must never be used for individual predictive policing.</div>
             """,
             unsafe_allow_html=True,
         )
@@ -105,16 +105,16 @@ def render(bench: dict) -> None:
 
     k1, k2, k3 = st.columns(3)
     with k1:
-        render_kpi_card("1. Best Overall (Current Project)", "Batch DW (PG 16)", f"Q1–Q7 Mean: {rec['batch_mean_ms']} ms | 240 MiB RAM", PALETTE["cyan"])
+        render_kpi_card("1. Best Overall (Current Project)", "Batch DW (PG 16)", f"Q1–Q7 Mean: {rec['batch_mean_ms']} ms | 240 MiB RAM", PALETTE["forest"])
     with k2:
-        render_kpi_card("2. Best Columnar & Streaming", "ClickHouse + Kafka/Spark", f"Q1–Q7 Mean: {rec['ch_mean_ms']} ms | {rec['ch_size_mb']} MB Disk", PALETTE["cyan"])
+        render_kpi_card("2. Best Columnar & Streaming", "ClickHouse + Kafka/Spark", f"Q1–Q7 Mean: {rec['ch_mean_ms']} ms | {rec['ch_size_mb']} MB Disk", PALETTE["amber"])
     with k3:
-        render_kpi_card("3. Best Multi-Node (>20M Rows)", "Citus Distributed", f"Q1–Q7 Mean: {rec['citus_mean_ms']} ms (16 Shards)", PALETTE["cyan"])
+        render_kpi_card("3. Best Multi-Node (>20M Rows)", "Citus Distributed", f"Q1–Q7 Mean: {rec['citus_mean_ms']} ms (16 Shards)", PALETTE["terracotta"])
 
     st.write("")
     st.markdown(
         f"""
-        <div class="cci-card" style="border-left:4px solid {PALETTE['cyan']};">
+        <div class="cci-card" style="border-left:4px solid {PALETTE['forest']};">
             <h4 style="margin-top:0;color:{PALETTE['text_primary']};">Evidence-Based Architecture Recommendation</h4>
             <p style="font-size:13.5px;color:{PALETTE['text_secondary']};">
                 1. <b>Primary Historical Warehouse — PostgreSQL 16 Batch DW:</b> Across identical 497,919-row workloads, PostgreSQL 16 achieves a <b>{rec['batch_mean_ms']} ms</b> mean query latency (virtually tied with ClickHouse's <b>{rec['ch_mean_ms']} ms</b>) while delivering full ACID foreign-key integrity, native Power BI connectivity, 10.85 ms Constellation lookups, and minimal single-container overhead (~240 MiB RAM).<br>
